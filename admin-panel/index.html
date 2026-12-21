@@ -21,7 +21,7 @@ label{display:block;margin:14px 0 8px;font-size:12px;color:#d7e6d9}input,select{
 <body>
 <header><div class="brand"><b>BB</b> BREAKING BAD<small>ROXANMTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
 <main>
-<section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA · CONTROL PANEL</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">نسخه مستقل پنل مدیریت. پس از تأیید رمز، داشبورد در همین آدرس باز می‌شود و به سایت اصلی انتقال داده نمی‌شوی.</p><form id="loginForm" novalidate><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" type="submit" class="primary">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
+<section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA · CONTROL PANEL</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">نسخه مستقل پنل مدیریت. پس از تأیید رمز، داشبورد در همین آدرس باز می‌شود و به سایت اصلی انتقال داده نمی‌شوی.</p><form id="loginForm" novalidate><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" type="button" class="primary">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
 <section id="deniedView" class="login-wrap hidden"><div class="card login"><div class="mark">!</div><h1 class="title">دسترسی مدیریت فعال نیست</h1><p id="deniedMsg" class="desc"></p><button class="primary" onclick="location.reload()">بازگشت به ورود</button></div></section>
 <section id="appView" class="hidden"><div class="layout"><aside class="card side"><h3>مدیریت BREAKING BAD</h3><button class="active" data-page="overview">نمای کلی</button><button data-page="members">مدیریت اعضا</button><button data-page="reports">گزارش‌های هفتگی</button><button data-page="finance">بودجه داخل بازی</button><button data-page="media">آرشیو رسانه</button></aside><div class="content">
 <div class="card hero"><small>ROXANMTA / ADMIN DASHBOARD</small><h1>داشبورد مدیریت</h1><p id="adminHello">مرکز کنترل اعضا، گزارش‌ها و بودجه گروه</p></div>
@@ -34,7 +34,7 @@ label{display:block;margin:14px 0 8px;font-size:12px;color:#d7e6d9}input,select{
 </main>
 <script>
 const DB_URL="https://vilgjcohccofuuvcttan.supabase.co",DB_KEY="sb_publishable_gSE740zn5fp10in1TcdMzw_IOoazF-3";
-const db=window.supabase.createClient(DB_URL,DB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const db=window.supabase.createClient(DB_URL,DB_KEY,{auth:{storageKey:"bb-admin-session-v2",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let currentUser=null;
 function show(id){["loginView","deniedView","appView"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logout").classList.toggle("hidden",id!=="appView")}
@@ -88,6 +88,7 @@ async function establishSession(data){
  show("appView");await loadOverview();
 }
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();handleAdminLogin()});
+$("loginBtn").addEventListener("click",e=>{e.preventDefault();handleAdminLogin()});
 async function handleAdminLogin(){
  const btn=$("loginBtn"),password=$("gatePassword").value;
  if(!password){msg("loginMsg","رمز مدیریت را وارد کن.",true);return}
