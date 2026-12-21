@@ -2,32 +2,109 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b100d"><title>ورود مدیریت | BREAKING BAD</title>
+<meta name="theme-color" content="#080e0a"><title>پنل مدیریت | BREAKING BAD</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#080d0a;--panel:#121d16;--line:#294332;--green:#a4df79;--muted:#9aab9d;--white:#eff7ef}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 18% 8%,#31583b66,transparent 36%),radial-gradient(ellipse at 90% 90%,#1d4b3444,transparent 34%),var(--bg);color:var(--white);font-family:Vazirmatn,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#8cc99a12 1px,transparent 1px),linear-gradient(90deg,#8cc99a12 1px,transparent 1px);background-size:42px 42px}
-.card{position:relative;width:min(100%,460px);padding:38px;border:1px solid #45694d;border-radius:26px;background:linear-gradient(145deg,#17251bF2,#0e1711F5);box-shadow:0 28px 90px #0009,0 0 55px #80c66d13;backdrop-filter:blur(18px)}
-.logo{width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--green);border-radius:17px;color:var(--green);font-weight:900;font-size:19px;box-shadow:inset 0 0 22px #a4df7918}
-.eyebrow{margin:25px 0 5px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px}.title{margin:0;font-size:29px;font-weight:900}.desc{margin:12px 0 28px;color:var(--muted);font-size:13px;line-height:2}
-label{display:block;margin-bottom:9px;font-size:12px;color:#d7e6d9}input{width:100%;height:54px;padding:0 16px;border:1px solid #36533d;border-radius:13px;background:#09110c;color:white;font:inherit;outline:none;direction:ltr;text-align:left}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #a4df7920}
-button{width:100%;height:54px;margin-top:18px;border:0;border-radius:13px;background:linear-gradient(110deg,#b6ed8b,#7fbe5c);color:#102012;font:800 14px Vazirmatn;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.05)}button:disabled{opacity:.6;cursor:wait;transform:none}
-.msg{min-height:28px;margin-top:12px;color:#f3a29a;font-size:12px;line-height:1.8}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:#849888;font-size:10px}.back{color:var(--green);text-decoration:none}.secure{display:flex;gap:7px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-@media(max-width:480px){.card{padding:27px 22px}.title{font-size:25px}}
+:root{color-scheme:dark;--bg:#080e0a;--panel:#111d15;--line:#294431;--green:#b7ef8b;--muted:#9aab9d;--white:#eff7ef;--red:#f18a7e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#31583b55,transparent 35%),radial-gradient(ellipse at 90% 90%,#1d4b3440,transparent 34%),var(--bg);color:var(--white);font-family:Vazirmatn,sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1180px)/2),20px);border-bottom:1px solid #ffffff15;background:#080e0acc;position:sticky;top:0;backdrop-filter:blur(16px);z-index:5}
+.brand{font-weight:900;letter-spacing:1px}.brand b{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:10px;border:1px solid var(--green);border-radius:12px;color:var(--green)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-right:52px}
+button,input,select{font:inherit}button{cursor:pointer}.out{border:1px solid #74423b;color:#ffc0b7;background:#321b18;padding:9px 14px;border-radius:9px}
+main{max-width:1180px;margin:auto;padding:35px 20px 70px}.login-wrap{min-height:calc(100vh - 150px);display:grid;place-items:center}.card,.stat{border:1px solid var(--line);background:linear-gradient(145deg,#17251b,#0e1711);border-radius:20px;box-shadow:0 24px 75px #0007}.login{width:min(100%,470px);padding:36px}.mark{width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--green);border-radius:17px;color:var(--green);font-weight:900;font-size:19px}.eyebrow{margin:24px 0 5px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:2px}.title{margin:0;font-size:29px;font-weight:900}.desc{margin:12px 0 25px;color:var(--muted);font-size:13px;line-height:2}
+label{display:block;margin:14px 0 8px;font-size:12px;color:#d7e6d9}input,select{width:100%;height:49px;padding:0 14px;border:1px solid #36533d;border-radius:11px;background:#09110c;color:white;outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #a4df7920}
+.primary{border:0;border-radius:11px;background:linear-gradient(110deg,#c8f5a6,#82c961);color:#102012;font-weight:900;padding:13px 18px}.login .primary{width:100%;height:51px;margin-top:16px}.msg{min-height:28px;margin-top:12px;color:#f3a29a;font-size:12px;line-height:1.8}
+.hidden{display:none!important}.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.side{padding:18px;height:max-content;position:sticky;top:96px}.side h3{font-size:12px;color:var(--green);margin:5px 10px 15px}.side button{width:100%;text-align:right;padding:12px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);font-size:12px;margin:3px 0}.side button.active,.side button:hover{background:#203523;color:#d9ffc2;border-color:#456a48}.content{min-width:0}.hero{padding:24px 28px;margin-bottom:18px}.hero small{color:var(--green);letter-spacing:2px;font-size:10px}.hero h1{margin:5px 0;font-size:30px}.hero p{margin:0;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:18px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;color:var(--green);font-size:27px;margin-top:8px}.panel{padding:22px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 17px}.rows{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #294431;border-radius:11px;background:#0a130d;font-size:12px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:4px;direction:ltr;text-align:right}.actions{display:flex;gap:6px;flex-wrap:wrap}.mini{border:1px solid #426b46;background:#203923;color:#d7f8c5;border-radius:7px;padding:7px 10px;font-size:10px}.mini.red{border-color:#74423b;background:#321b18;color:#ffc0b7}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.empty{color:var(--muted);font-size:12px;padding:10px}.notice{padding:13px;border:1px solid #8a6c38;background:#302714;color:#f4d99e;border-radius:10px;font-size:12px;line-height:2;margin-bottom:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px}.side h3{display:none}.side button{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){header{padding:0 14px}.brand{font-size:12px}.brand small{font-size:8px}main{padding:20px 13px}.login{padding:25px 21px}.hero{padding:19px}.hero h1{font-size:25px}.panel{padding:17px}.item{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}}
 </style></head>
-<body><main class="card">
-<div class="logo">BB</div><p class="eyebrow">BREAKING BAD · ROXANMTA</p>
-<h1 class="title">ورود اختصاصی مدیریت</h1>
-<p class="desc">این بخش مخصوص مدیران گروه است. رمز ورود به‌صورت امن در Secret سمت سرور بررسی می‌شود.</p>
-<form id="form"><label for="password">رمز اختصاصی مدیریت</label><input id="password" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت را وارد کنید" required><button id="submit" type="submit">ورود به پنل مدیریت</button><div id="msg" class="msg" role="status"></div></form>
-<div class="foot"><span class="secure"><i class="dot"></i> اتصال امن مدیریت</span><a class="back" href="../">بازگشت به سایت</a></div>
+<body>
+<header><div class="brand"><b>BB</b> BREAKING BAD<small>ROXANMTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
+<main>
+<section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">این صفحه، پنل اختصاصی مدیران گروه است. پس از تأیید رمز، داشبورد مدیریت در همین صفحه باز می‌شود.</p><form id="loginForm"><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" class="primary">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
+<section id="deniedView" class="login-wrap hidden"><div class="card login"><div class="mark">!</div><h1 class="title">دسترسی مدیریت فعال نیست</h1><p id="deniedMsg" class="desc"></p><button class="primary" onclick="location.reload()">بازگشت به ورود</button></div></section>
+<section id="appView" class="hidden"><div class="layout"><aside class="card side"><h3>مدیریت BREAKING BAD</h3><button class="active" data-page="overview">نمای کلی</button><button data-page="members">مدیریت اعضا</button><button data-page="reports">گزارش‌های هفتگی</button><button data-page="finance">بودجه داخل بازی</button><button data-page="media">آرشیو رسانه</button></aside><div class="content">
+<div class="card hero"><small>ROXANMTA / ADMIN DASHBOARD</small><h1>داشبورد مدیریت</h1><p id="adminHello">مرکز کنترل اعضا، گزارش‌ها و بودجه گروه</p></div>
+<div id="overviewPage" class="page"><div class="stats"><article class="stat"><small>اعضای فعال</small><b id="activeCount">—</b></article><article class="stat"><small>در انتظار تأیید</small><b id="pendingCount">—</b></article><article class="stat"><small>گزارش‌های ثبت‌شده</small><b id="reportCount">—</b></article><article class="stat"><small>موجودی بودجه (داخل بازی)</small><b id="budgetCount">—</b></article></div><div class="card panel"><h2>آخرین گزارش‌های اعضا</h2><div id="overviewReports" class="rows"></div></div></div>
+<div id="membersPage" class="page hidden"><div class="card panel"><h2>درخواست‌های عضویت در انتظار بررسی</h2><div id="pendingMembers" class="rows"></div></div><div class="card panel"><h2>اعضای فعال</h2><div id="activeMembers" class="rows"></div></div></div>
+<div id="reportsPage" class="page hidden"><div class="card panel"><h2>همه گزارش‌های هفتگی</h2><div id="allReports" class="rows"></div></div></div>
+<div id="financePage" class="page hidden"><div class="card panel"><h2>ثبت درآمد یا هزینه (فقط پول داخل بازی)</h2><div class="formgrid"><div><label>شرح تراکنش</label><input id="fNote" placeholder="مثلاً درآمد فعالیت گروه"></div><div><label>مبلغ</label><input id="fAmount" type="number" min="1" placeholder="مبلغ داخل بازی"></div><div><label>نوع</label><select id="fType"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div></div><button id="addFinance" class="primary" style="margin-top:14px">ثبت تراکنش</button><p id="financeMsg" class="msg"></p></div><div class="card panel"><h2>گردش حساب گروه</h2><div id="transactions" class="rows"></div></div></div>
+<div id="mediaPage" class="page hidden"><div class="card panel"><h2>آرشیو رسانه‌های اعضا</h2><div id="mediaRows" class="rows"></div></div></div>
+</div></div></section>
 </main>
 <script>
-const form=document.getElementById("form"),input=document.getElementById("password"),btn=document.getElementById("submit"),msg=document.getElementById("msg");
-form.addEventListener("submit",async e=>{e.preventDefault();btn.disabled=true;btn.textContent="در حال بررسی...";msg.textContent="";
-try{const res=await fetch("https://vilgjcohccofuuvcttan.supabase.co/functions/v1/admin-gate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:input.value})});const data=await res.json();if(!res.ok)throw new Error(data.error||"ورود انجام نشد.");
-const fragment=new URLSearchParams({access_token:data.access_token,refresh_token:data.refresh_token,token_type:data.token_type||"bearer",expires_in:String(data.expires_in||3600)}).toString();
-location.replace("../#"+fragment);
-}catch(err){msg.textContent=err.message||"ارتباط با سرور برقرار نشد.";}finally{btn.disabled=false;btn.textContent="ورود به پنل مدیریت";}});
+const DB_URL="https://vilgjcohccofuuvcttan.supabase.co",DB_KEY="sb_publishable_gSE740zn5fp10in1TcdMzw_IOoazF-3";
+const db=window.supabase.createClient(DB_URL,DB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let currentUser=null;
+function show(id){["loginView","deniedView","appView"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logout").classList.toggle("hidden",id!=="appView")}
+function msg(id,text,bad=false){$(id).textContent=text;$(id).style.color=bad?"#f18a7e":"#b7ef8b"}
+function row(title,sub,right=""){return '<div class="item"><div><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'+right+'</div>'}
+function empty(id,text){$(id).innerHTML='<div class="empty">'+esc(text)+'</div>'}
+async function loadOverview(){
+ const [a,p,r,t]=await Promise.all([
+ db.from("crew_profiles").select("id",{count:"exact",head:true}).eq("status","active"),
+ db.from("crew_profiles").select("id",{count:"exact",head:true}).eq("status","pending"),
+ db.from("weekly_reports").select("id",{count:"exact",head:true}),
+ db.from("crew_transactions").select("amount,type")
+ ]);
+ $("activeCount").textContent=a.count??"—";$("pendingCount").textContent=p.count??"—";$("reportCount").textContent=r.count??"—";
+ if(t.error){$("budgetCount").textContent="خطا";}else{$("budgetCount").textContent=(t.data||[]).reduce((n,x)=>n+(x.type==="income"?1:-1)*Number(x.amount),0).toLocaleString("fa-IR")}
+ const {data,error}=await db.from("weekly_reports").select("id,title,points,created_at,crew_profiles(display_name)").order("created_at",{ascending:false}).limit(8);
+ if(error)empty("overviewReports",error.message);else if(!data?.length)empty("overviewReports","هنوز گزارشی ثبت نشده است.");else $("overviewReports").innerHTML=data.map(x=>row(x.title,(x.crew_profiles?.display_name||"عضو")+" • "+new Date(x.created_at).toLocaleDateString("fa-IR"),'<b>'+Number(x.points).toLocaleString("fa-IR")+' امتیاز</b>')).join("");
+}
+async function loadMembers(){
+ const {data,error}=await db.from("crew_profiles").select("*").order("created_at",{ascending:false});
+ if(error){empty("pendingMembers",error.message);return}
+ const pend=(data||[]).filter(x=>x.status==="pending"),active=(data||[]).filter(x=>x.status==="active");
+ $("pendingMembers").innerHTML=pend.length?pend.map(x=>row(x.display_name,x.email,'<span class="actions"><button class="mini" data-status="active" data-id="'+x.id+'">تأیید عضویت</button><button class="mini red" data-status="rejected" data-id="'+x.id+'">رد درخواست</button></span>')).join(""):'<div class="empty">درخواست جدیدی وجود ندارد.</div>';
+ $("activeMembers").innerHTML=active.length?active.map(x=>row(x.display_name,x.email+" • "+x.role+(x.id===currentUser.id?" • حساب شما":""),x.id===currentUser.id?"":'<button class="mini red" data-status="suspended" data-id="'+x.id+'">تعلیق عضو</button>')).join(""):'<div class="empty">عضو فعالی وجود ندارد.</div>';
+}
+async function loadReports(){
+ const {data,error}=await db.from("weekly_reports").select("id,title,body,points,events_count,created_at,crew_profiles(display_name)").order("created_at",{ascending:false}).limit(100);
+ if(error)empty("allReports",error.message);else if(!data?.length)empty("allReports","گزارشی وجود ندارد.");else $("allReports").innerHTML=data.map(x=>row(x.title,(x.crew_profiles?.display_name||"عضو")+" • "+new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+Number(x.events_count)+" رویداد • "+Number(x.points)+" امتیاز")).join("");
+}
+async function loadFinance(){
+ const {data,error}=await db.from("crew_transactions").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error)empty("transactions",error.message);else if(!data?.length)empty("transactions","تراکنشی ثبت نشده است.");else $("transactions").innerHTML=data.map(x=>row(x.note,new Date(x.created_at).toLocaleDateString("fa-IR"),'<b style="color:'+(x.type==="income"?"#b7ef8b":"#f18a7e")+'">'+(x.type==="income"?"+":"−")+Number(x.amount).toLocaleString("fa-IR")+'</b>')).join("");
+}
+async function loadMedia(){
+ const {data,error}=await db.from("crew_media").select("id,title,public_url,mime_type,created_at").order("created_at",{ascending:false}).limit(100);
+ if(error)empty("mediaRows",error.message);else if(!data?.length)empty("mediaRows","فایلی در آرشیو نیست.");else $("mediaRows").innerHTML=data.map(x=>row(x.title,new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+x.mime_type,'<a class="mini" target="_blank" rel="noopener" href="'+esc(x.public_url)+'">مشاهده فایل</a>')).join("");
+}
+async function openPage(name){document.querySelectorAll(".side button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(name+"Page").classList.remove("hidden");if(name==="members")await loadMembers();if(name==="reports")await loadReports();if(name==="finance")await loadFinance();if(name==="media")await loadMedia()}
+async function establishSession(data){
+ const {error}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+ if(error)throw error;
+ const {data:authData}=await db.auth.getUser();if(!authData.user)throw new Error("نشست مدیر ایجاد نشد.");
+ currentUser=authData.user;
+ const {data:profile,error:profileError}=await db.from("crew_profiles").select("display_name,role,status").eq("id",currentUser.id).maybeSingle();
+ if(profileError)throw profileError;
+ if(!profile||profile.status!=="active"||!["leader","admin"].includes(profile.role))throw new Error("این حساب در جدول crew_profiles نقش مدیر فعال ندارد. نقش حساب مدیر باید leader یا admin و وضعیت آن active باشد.");
+ $("adminHello").textContent="خوش آمدی، "+(profile.display_name||currentUser.email)+" — دسترسی مدیریت فعال است.";
+ show("appView");await loadOverview();
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("loginBtn");btn.disabled=true;btn.textContent="در حال بررسی...";
+ try{
+ const res=await fetch(DB_URL+"/functions/v1/admin-gate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("gatePassword").value})});
+ const data=await res.json();if(!res.ok)throw new Error(data.error||"ورود انجام نشد.");
+ await establishSession(data);
+ }catch(err){msg("loginMsg",err.message||"خطا در ورود",true)}finally{btn.disabled=false;btn.textContent="ورود به داشبورد مدیریت"}
+});
+$("logout").onclick=async()=>{await db.auth.signOut();currentUser=null;$("gatePassword").value="";show("loginView")};
+document.querySelectorAll(".side button").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-status]");if(!b)return;
+ const status=b.dataset.status,id=b.dataset.id;
+ if(status==="suspended"&&!confirm("این عضو تعلیق شود؟"))return;
+ b.disabled=true;const {error}=await db.from("crew_profiles").update({status}).eq("id",id);
+ if(error)alert("خطا: "+error.message);else{await loadMembers();await loadOverview()}
+});
+$("addFinance").onclick=async()=>{
+ const note=$("fNote").value.trim(),amount=Number($("fAmount").value),type=$("fType").value;
+ if(!note||!Number.isFinite(amount)||amount<=0)return msg("financeMsg","شرح و مبلغ معتبر وارد کن.",true);
+ const {error}=await db.from("crew_transactions").insert({note,amount,type,created_by:currentUser.id});
+ if(error)msg("financeMsg",error.message,true);else{$("fNote").value="";$("fAmount").value="";msg("financeMsg","تراکنش ثبت شد.");await loadFinance();await loadOverview()}
+});
 </script></body></html>
