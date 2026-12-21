@@ -1,24 +1,36 @@
-# BREAKING BAD — Roksan MTA Roleplay
-پنل خصوصی مدیریت گنگ بریکینگ بد برای نقش‌آفرینی داخل Roksan MTA.
+# Brigim Bad — MTA Crew Portal
 
-## امکانات
-- ثبت‌نام با وضعیت انتظار؛ ورود به امکانات فقط پس از تأیید مدیر
-- ثبت گزارش هفتگی، امتیاز، تعداد وین‌ها و منابع جمع‌آوری‌شده داخل بازی
-- اتصال هر حساب تأییدشده به یک عضو فعال گنگ توسط مدیر
-- آرشیو تصویر و ویدیو با Supabase Storage
-- تأیید، رد و تعلیق اعضا
-- ثبت ورودی و خروجی بودجه داخل بازی
-- دسترسی‌ها با Supabase Row Level Security
+پنل اختصاصی مدیریت گنگ **Brigim Bad** برای ثبت فعالیت اعضا در سرور MTA.
 
-## انتشار در GitHub Pages
-در مخزن GitHub به Settings → Pages برو و Build and deployment را روی GitHub Actions قرار بده. سپس workflow اجرا می‌شود.
-آدرس پروژه: https://mohammadtangstani04-dev.github.io/BREAKING-BAD/
+## بخش‌های سایت
+- ثبت‌نام و ورود اعضا با Supabase Auth
+- تأیید عضویت و مدیریت رتبه‌ها و وضعیت اعضا
+- ثبت گزارش فعالیت با تصویر مدرک در فضای خصوصی
+- ثبت نتایج رویدادها و مسابقات و بررسی توسط مدیر
+- امتیازدهی و رتبه‌بندی اعضا
+- اخطارها، اطلاعیه‌ها، تنظیمات سایت و سوابق مدیریتی
+- رابط فارسی RTL با تم تیره
 
-## راه‌اندازی دیتابیس
-1. محتوای supabase/schema.sql را یک بار در Supabase SQL Editor اجرا کن.
-2. در Supabase Authentication → URL Configuration آدرس GitHub Pages بالا را در Site URL و Redirect URLs وارد کن.
-3. بعد از اولین ثبت‌نام خودت، در SQL Editor این دستور را با ایمیل خودت اجرا کن:
-update public.crew_profiles set role='leader',status='active' where email='YOUR_EMAIL';
-4. مدیر هنگام تأیید هر درخواست، یک عضو فعال را به‌عنوان معرف انتخاب می‌کند؛ بدون اتصال به عضو فعال، حساب فعال نمی‌شود.
+## آدرس سایت
+https://mohammadtangstani04-dev.github.io/BREAKING-BAD/
 
-کلید موجود در index.html کلید عمومی publishable است؛ کلید service_role یا secret را در سایت منتشر نکن. این پنل برای نقش‌آفرینی داخل بازی است.
+## پنل مدیریت
+https://mohammadtangstani04-dev.github.io/BREAKING-BAD/admin-panel/
+
+ورود مدیریت از Edge Function موجود با نام `admin-gate` عبور می‌کند. رمز مدیر در کد مرورگر قرار نمی‌گیرد. این متغیرها باید فقط در Secrets سمت سرور Supabase تنظیم باشند:
+- `ADMIN_PANEL_PASSWORD`: رمز اختصاصی صفحه مدیریت
+- `ADMIN_LOGIN_EMAIL`: ایمیل حساب مدیر Supabase Auth
+- `ADMIN_LOGIN_PASSWORD`: رمز حساب مدیر Supabase Auth
+
+هیچ‌کدام از این مقادیر را در GitHub، HTML، چت یا کد سمت مرورگر قرار نده.
+
+## دیتابیس
+ساختار جدید `bb_*` در پروژه Supabase متصل به سایت ایجاد شده است. جداول قبلی برنامه گنگ حذف شده‌اند؛ جداول سیستمی Supabase و حساب‌های Auth حفظ شده‌اند. حساب رهبر فعال قبلی نیز به پروفایل جدید منتقل شده است.
+
+**مهم:** فایل قدیمی `supabase/schema.sql` برای ساختار قبلی بوده و نباید اجرا شود. تغییرات دیتابیس از طریق Migrationهای Supabase انجام می‌شوند.
+
+## امنیت
+- جداول برنامه دارای Row Level Security هستند.
+- تصاویر گزارش‌ها در باکت خصوصی `brigim-bad-proofs` نگهداری می‌شوند.
+- کلید publishable/anon برای استفاده مرورگر است؛ هرگز کلید `service_role` یا secret را در سایت منتشر نکن.
+- پنل برای ثبت فعالیت‌ها و نتایج داخل بازی است؛ اطلاعات شخصی خارج از بازی را بارگذاری نکن.
