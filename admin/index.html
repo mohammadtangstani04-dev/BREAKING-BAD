@@ -119,7 +119,7 @@ async function establishSession(data){
  if(profile.status!=="active"||!["leader","admin"].includes(profile.role))throw new Error("دسترسی مدیریت فعال نیست. نقش: "+profile.role+"، وضعیت: "+profile.status);
  currentRole=profile.role;
  $("adminHello").textContent="خوش آمدی، "+(profile.display_name||currentUser.email)+" — دسترسی مدیریت فعال است.";
- show("appView");
+ show("appView");$("gatePassword").value="";
  msg("loginMsg","ورود موفق بود؛ داشبورد مدیریت باز شد.");
  loadOverview().catch(err=>{console.error("loadOverview",err);msg("loginMsg","ورود انجام شد؛ اما بارگذاری آمار مشکل داشت: "+(err.message||err),true)});
 }
@@ -189,4 +189,24 @@ $("addAnnouncement").onclick=async()=>{
  const {error}=await db.from("crew_announcements").insert({title,body,is_pinned:$("aPinned").checked,created_by:currentUser.id});
  if(error)msg("announcementMsg",error.message,true);else{$("aTitle").value="";$("aBody").value="";$("aPinned").checked=false;msg("announcementMsg","اطلاعیه منتشر شد.");await loadAnnouncements()}
 });
+
+async function restoreAdminSession(){
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  if(!data?.session)return;
+  msg("loginMsg","در حال بازیابی نشست مدیر...");
+  const {data:authData,error:userError}=await db.auth.getUser();
+  if(userError||!authData?.user)throw userError||new Error("نشست مدیر معتبر نیست.");
+  currentUser=authData.user;
+  const {data:profile,error:profileError}=await db.from("crew_profiles").select("display_name,role,status").eq("id",currentUser.id).maybeSingle();
+  if(profileError)throw profileError;
+  if(!profile||profile.status!=="active"||!["leader","admin"].includes(profile.role)){await db.auth.signOut();currentUser=null;return}
+  currentRole=profile.role;
+  $("adminHello").textContent="خوش آمدی، "+(profile.display_name||currentUser.email)+" — دسترسی مدیریت فعال است.";
+  show("appView");
+  loadOverview().catch(err=>{console.error("restore dashboard",err);msg("loginMsg","نشست برقرار است؛ بارگذاری آمار خطا داشت: "+(err.message||err),true)});
+ }catch(error){console.error("restore admin session",error);msg("loginMsg","بازیابی نشست ناموفق بود؛ دوباره وارد شو: "+(error.message||error),true)}
+}
+restoreAdminSession();
 </script></body></html>
