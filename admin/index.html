@@ -23,20 +23,22 @@ label{display:block;margin:14px 0 8px;font-size:12px;color:#d7e6d9}input,select{
 <main>
 <section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">این صفحه، پنل اختصاصی مدیران گروه است. پس از تأیید رمز، داشبورد مدیریت در همین صفحه باز می‌شود.</p><form id="loginForm" novalidate><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" type="button" class="primary" onclick="handleAdminLogin()">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
 <section id="deniedView" class="login-wrap hidden"><div class="card login"><div class="mark">!</div><h1 class="title">دسترسی مدیریت فعال نیست</h1><p id="deniedMsg" class="desc"></p><button class="primary" onclick="location.reload()">بازگشت به ورود</button></div></section>
-<section id="appView" class="hidden"><div class="layout"><aside class="card side"><h3>مدیریت BREAKING BAD</h3><button class="active" data-page="overview">نمای کلی</button><button data-page="members">مدیریت اعضا</button><button data-page="reports">گزارش‌های هفتگی</button><button data-page="finance">بودجه داخل بازی</button><button data-page="media">آرشیو رسانه</button></aside><div class="content">
+<section id="appView" class="hidden"><div class="layout"><aside class="card side"><h3>مدیریت BREAKING BAD</h3><button class="active" data-page="overview">نمای کلی</button><button data-page="members">مدیریت اعضا</button><button data-page="reports">گزارش‌های هفتگی</button><button data-page="finance">بودجه داخل بازی</button><button data-page="media">آرشیو رسانه</button><button data-page="announcements">اطلاعیه‌ها</button><button data-page="audit">گزارش عملکرد</button></aside><div class="content">
 <div class="card hero"><small>ROXANMTA / ADMIN DASHBOARD</small><h1>داشبورد مدیریت</h1><p id="adminHello">مرکز کنترل اعضا، گزارش‌ها و بودجه گروه</p></div>
 <div id="overviewPage" class="page"><div class="stats"><article class="stat"><small>اعضای فعال</small><b id="activeCount">—</b></article><article class="stat"><small>در انتظار تأیید</small><b id="pendingCount">—</b></article><article class="stat"><small>گزارش‌های ثبت‌شده</small><b id="reportCount">—</b></article><article class="stat"><small>موجودی بودجه (داخل بازی)</small><b id="budgetCount">—</b></article></div><div class="card panel"><h2>آخرین گزارش‌های اعضا</h2><div id="overviewReports" class="rows"></div></div></div>
 <div id="membersPage" class="page hidden"><div class="card panel"><h2>درخواست‌های عضویت در انتظار بررسی</h2><div id="pendingMembers" class="rows"></div></div><div class="card panel"><h2>اعضای فعال</h2><div id="activeMembers" class="rows"></div></div></div>
 <div id="reportsPage" class="page hidden"><div class="card panel"><h2>همه گزارش‌های هفتگی</h2><div id="allReports" class="rows"></div></div></div>
 <div id="financePage" class="page hidden"><div class="card panel"><h2>ثبت درآمد یا هزینه (فقط پول داخل بازی)</h2><div class="formgrid"><div><label>شرح تراکنش</label><input id="fNote" placeholder="مثلاً درآمد فعالیت گروه"></div><div><label>مبلغ</label><input id="fAmount" type="number" min="1" placeholder="مبلغ داخل بازی"></div><div><label>نوع</label><select id="fType"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div></div><button id="addFinance" class="primary" style="margin-top:14px">ثبت تراکنش</button><p id="financeMsg" class="msg"></p></div><div class="card panel"><h2>گردش حساب گروه</h2><div id="transactions" class="rows"></div></div></div>
 <div id="mediaPage" class="page hidden"><div class="card panel"><h2>آرشیو رسانه‌های اعضا</h2><div id="mediaRows" class="rows"></div></div></div>
+<div id="announcementsPage" class="page hidden"><div class="card panel"><h2>ثبت اطلاعیه جدید</h2><div class="formgrid"><div><label>عنوان اطلاعیه</label><input id="aTitle" maxlength="120"></div><div><label>متن اطلاعیه</label><textarea id="aBody" rows="4" maxlength="5000"></textarea></div></div><label><input id="aPinned" type="checkbox"> سنجاق کردن اطلاعیه</label><button id="addAnnouncement" class="primary">انتشار اطلاعیه</button><p id="announcementMsg" class="msg"></p></div><div class="card panel"><h2>اطلاعیه‌های منتشرشده</h2><div id="announcementRows" class="rows"></div></div></div>
+<div id="auditPage" class="page hidden"><div class="card panel"><h2>آخرین فعالیت‌های مدیریتی</h2><div id="auditRows" class="rows"></div></div></div>
 </div></div></section>
 </main>
 <script>
 const DB_URL="https://vilgjcohccofuuvcttan.supabase.co",DB_KEY="sb_publishable_gSE740zn5fp10in1TcdMzw_IOoazF-3";
 const db=window.supabase.createClient(DB_URL,DB_KEY,{auth:{storageKey:"bb-admin-session-v2",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let currentUser=null;
+let currentUser=null,currentRole=null;
 function show(id){["loginView","deniedView","appView"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logout").classList.toggle("hidden",id!=="appView")}
 function msg(id,text,bad=false){$(id).textContent=text;$(id).style.color=bad?"#f18a7e":"#b7ef8b"}
 function row(title,sub,right=""){return '<div class="item"><div><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'+right+'</div>'}
@@ -58,21 +60,45 @@ async function loadMembers(){
  if(error){empty("pendingMembers",error.message);return}
  const pend=(data||[]).filter(x=>x.status==="pending"),active=(data||[]).filter(x=>x.status==="active");
  $("pendingMembers").innerHTML=pend.length?pend.map(x=>row(x.display_name,x.email,'<span class="actions"><button class="mini" data-status="active" data-id="'+x.id+'">تأیید عضویت</button><button class="mini red" data-status="rejected" data-id="'+x.id+'">رد درخواست</button></span>')).join(""):'<div class="empty">درخواست جدیدی وجود ندارد.</div>';
- $("activeMembers").innerHTML=active.length?active.map(x=>row(x.display_name,x.email+" • "+x.role+(x.id===currentUser.id?" • حساب شما":""),x.id===currentUser.id?"":'<button class="mini red" data-status="suspended" data-id="'+x.id+'">تعلیق عضو</button>')).join(""):'<div class="empty">عضو فعالی وجود ندارد.</div>';
+ $("activeMembers").innerHTML=active.length?active.map(x=>{
+  let actions=x.id===currentUser.id?"":'<button class="mini red" data-status="suspended" data-id="'+x.id+'">تعلیق عضو</button>';
+  if(currentRole==="leader"&&x.id!==currentUser.id&&x.role!=="leader")actions+='<button class="mini" data-role="'+(x.role==="admin"?"member":"admin")+'" data-id="'+x.id+'">'+(x.role==="admin"?"حذف دسترسی مدیر":"ارتقا به مدیر")+'</button>';
+  return row(x.display_name,x.email+" • "+x.role,actions);
+ }).join(""):'<div class="empty">عضو فعالی وجود ندارد.</div>';
 }
 async function loadReports(){
- const {data,error}=await db.from("weekly_reports").select("id,title,body,points,events_count,created_at,crew_profiles(display_name)").order("created_at",{ascending:false}).limit(100);
- if(error)empty("allReports",error.message);else if(!data?.length)empty("allReports","گزارشی وجود ندارد.");else $("allReports").innerHTML=data.map(x=>row(x.title,(x.crew_profiles?.display_name||"عضو")+" • "+new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+Number(x.events_count)+" رویداد • "+Number(x.points)+" امتیاز")).join("");
+ const {data,error}=await db.from("weekly_reports").select("id,title,body,points,events_count,status,created_at,crew_profiles(display_name)").order("created_at",{ascending:false}).limit(100);
+ if(error){empty("allReports",error.message);return}
+ if(!data?.length){empty("allReports","گزارشی وجود ندارد.");return}
+ $("allReports").innerHTML=data.map(x=>{
+  const status=x.status||"pending";
+  const actions=status==="pending"?'<span class="actions"><input type="number" min="0" max="10000" value="'+Number(x.points||0)+'" id="pts-'+x.id+'" aria-label="امتیاز گزارش"><button class="mini" data-review="approved" data-id="'+x.id+'">تأیید</button><button class="mini red" data-review="rejected" data-id="'+x.id+'">رد</button></span>':'<b>'+({approved:"تأیید شده",rejected:"رد شده"}[status]||status)+'</b>';
+  return row(x.title,(x.crew_profiles?.display_name||"عضو")+" • "+new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+Number(x.events_count)+" رویداد • "+Number(x.points)+" امتیاز • "+status,actions)+(x.body?'<p class="muted report-body">'+esc(x.body)+'</p>':"");
+ }).join("");
 }
 async function loadFinance(){
  const {data,error}=await db.from("crew_transactions").select("*").order("created_at",{ascending:false}).limit(100);
  if(error)empty("transactions",error.message);else if(!data?.length)empty("transactions","تراکنشی ثبت نشده است.");else $("transactions").innerHTML=data.map(x=>row(x.note,new Date(x.created_at).toLocaleDateString("fa-IR"),'<b style="color:'+(x.type==="income"?"#b7ef8b":"#f18a7e")+'">'+(x.type==="income"?"+":"−")+Number(x.amount).toLocaleString("fa-IR")+'</b>')).join("");
 }
 async function loadMedia(){
- const {data,error}=await db.from("crew_media").select("id,title,public_url,mime_type,created_at").order("created_at",{ascending:false}).limit(100);
- if(error)empty("mediaRows",error.message);else if(!data?.length)empty("mediaRows","فایلی در آرشیو نیست.");else $("mediaRows").innerHTML=data.map(x=>row(x.title,new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+x.mime_type,'<a class="mini" target="_blank" rel="noopener" href="'+esc(x.public_url)+'">مشاهده فایل</a>')).join("");
+ const {data,error}=await db.from("crew_media").select("id,title,public_url,storage_path,mime_type,created_at").order("created_at",{ascending:false}).limit(100);
+ if(error){empty("mediaRows",error.message);return}
+ if(!data?.length){empty("mediaRows","فایلی در آرشیو نیست.");return}
+ $("mediaRows").innerHTML=data.map(x=>row(x.title,new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+x.mime_type,'<a class="mini" target="_blank" rel="noopener" href="'+esc(x.public_url)+'">مشاهده فایل</a><button class="mini red" data-delete-media="'+x.id+'" data-path="'+esc(x.storage_path)+'">حذف</button>')).join("");
 }
-async function openPage(name){document.querySelectorAll(".side button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(name+"Page").classList.remove("hidden");if(name==="members")await loadMembers();if(name==="reports")await loadReports();if(name==="finance")await loadFinance();if(name==="media")await loadMedia()}
+async function loadAnnouncements(){
+ const {data,error}=await db.from("crew_announcements").select("*").order("is_pinned",{ascending:false}).order("created_at",{ascending:false}).limit(100);
+ if(error){empty("announcementRows",error.message);return}
+ if(!data?.length){empty("announcementRows","هنوز اطلاعیه‌ای منتشر نشده است.");return}
+ $("announcementRows").innerHTML=data.map(x=>row(x.title,(x.is_pinned?"📌 سنجاق‌شده • ":"")+new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+(x.is_active?"فعال":"غیرفعال"),'<button class="mini red" data-delete-announcement="'+x.id+'">حذف</button>')+'<p class="muted report-body">'+esc(x.body)+'</p>').join("");
+}
+async function loadAudit(){
+ const {data,error}=await db.from("crew_audit_logs").select("action,target_type,target_id,details,created_at,crew_profiles(display_name)").order("created_at",{ascending:false}).limit(100);
+ if(error){empty("auditRows",error.message);return}
+ if(!data?.length){empty("auditRows","هنوز فعالیت مدیریتی ثبت نشده است.");return}
+ $("auditRows").innerHTML=data.map(x=>row(x.action,(x.crew_profiles?.display_name||"مدیر")+" • "+x.target_type+" • "+new Date(x.created_at).toLocaleString("fa-IR")+" • "+JSON.stringify(x.details||{}))).join("");
+}
+async function openPage(name){document.querySelectorAll(".side button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(name+"Page").classList.remove("hidden");if(name==="members")await loadMembers();if(name==="reports")await loadReports();if(name==="finance")await loadFinance();if(name==="media")await loadMedia();if(name==="announcements")await loadAnnouncements();if(name==="audit")await loadAudit()}
 async function establishSession(data){
  msg("loginMsg","توکن ورود دریافت شد؛ در حال ساخت نشست...");
  const {data:sessionData,error:sessionError}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
@@ -87,6 +113,7 @@ async function establishSession(data){
  if(profileError)throw new Error("حساب وارد شد، اما خواندن پروفایل خطا داد: "+profileError.message);
  if(!profile)throw new Error("برای این حساب پروفایل عضویت پیدا نشد.");
  if(profile.status!=="active"||!["leader","admin"].includes(profile.role))throw new Error("دسترسی مدیریت فعال نیست. نقش: "+profile.role+"، وضعیت: "+profile.status);
+ currentRole=profile.role;
  $("adminHello").textContent="خوش آمدی، "+(profile.display_name||currentUser.email)+" — دسترسی مدیریت فعال است.";
  show("appView");
  msg("loginMsg","ورود موفق بود؛ داشبورد مدیریت باز شد.");
@@ -115,16 +142,47 @@ window.addEventListener("unhandledrejection",event=>{console.error("admin unhand
 $("logout").onclick=async()=>{await db.auth.signOut();currentUser=null;$("gatePassword").value="";show("loginView")};
 document.querySelectorAll(".side button").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
 document.addEventListener("click",async e=>{
- const b=e.target.closest("[data-status]");if(!b)return;
- const status=b.dataset.status,id=b.dataset.id;
- if(status==="suspended"&&!confirm("این عضو تعلیق شود؟"))return;
- b.disabled=true;const {error}=await db.from("crew_profiles").update({status}).eq("id",id);
- if(error)alert("خطا: "+error.message);else{await loadMembers();await loadOverview()}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.status){
+  const status=b.dataset.status,id=b.dataset.id;
+  if(status==="suspended"&&!confirm("این عضو تعلیق شود؟"))return;
+  b.disabled=true;const {error}=await db.rpc("set_crew_member_status",{p_user_id:id,p_status:status});
+  if(error)alert("خطا: "+error.message);else{await loadMembers();await loadOverview()}
+ }
+ if(b.dataset.role){
+  b.disabled=true;const {error}=await db.rpc("set_crew_member_role",{p_user_id:b.dataset.id,p_role:b.dataset.role});
+  if(error)alert("خطا: "+error.message);else await loadMembers();
+ }
+ if(b.dataset.review){
+  const points=Number(document.getElementById("pts-"+b.dataset.id)?.value||0);
+  b.disabled=true;const {error}=await db.rpc("review_crew_report",{p_report_id:b.dataset.id,p_status:b.dataset.review,p_points:points});
+  if(error)alert("خطا: "+error.message);else{await loadReports();await loadOverview()}
+ }
+ if(b.dataset.deleteMedia){
+  if(!confirm("این فایل از آرشیو حذف شود؟"))return;
+  b.disabled=true;const path=b.dataset.path;
+  const {error:storageError}=await db.storage.from("crew-media").remove([path]);
+  if(storageError){alert("حذف فایل ناموفق بود: "+storageError.message);b.disabled=false;return}
+  const {error}=await db.from("crew_media").delete().eq("id",b.dataset.deleteMedia);
+  if(error)alert("فایل حذف شد اما رکورد دیتابیس پاک نشد: "+error.message);
+  await loadMedia();
+ }
+ if(b.dataset.deleteAnnouncement){
+  if(!confirm("این اطلاعیه حذف شود؟"))return;
+  const {error}=await db.from("crew_announcements").delete().eq("id",b.dataset.deleteAnnouncement);
+  if(error)alert(error.message);else await loadAnnouncements();
+ }
 });
 $("addFinance").onclick=async()=>{
  const note=$("fNote").value.trim(),amount=Number($("fAmount").value),type=$("fType").value;
- if(!note||!Number.isFinite(amount)||amount<=0)return msg("financeMsg","شرح و مبلغ معتبر وارد کن.",true);
- const {error}=await db.from("crew_transactions").insert({note,amount,type,created_by:currentUser.id});
- if(error)msg("financeMsg",error.message,true);else{$("fNote").value="";$("fAmount").value="";msg("financeMsg","تراکنش ثبت شد.");await loadFinance();await loadOverview()}
+ if(!note||!Number.isSafeInteger(amount)||amount<=0)return msg("financeMsg","شرح و مبلغ معتبر وارد کن.",true);
+ const {data,error}=await db.rpc("record_crew_transaction",{p_note:note,p_amount:amount,p_type:type});
+ if(error)msg("financeMsg",error.message,true);else{$("fNote").value="";$("fAmount").value="";msg("financeMsg","تراکنش ثبت شد. موجودی: "+Number(data.balance).toLocaleString("fa-IR"));await loadFinance();await loadOverview()}
+};
+$("addAnnouncement").onclick=async()=>{
+ const title=$("aTitle").value.trim(),body=$("aBody").value.trim();
+ if(title.length<2||body.length<2)return msg("announcementMsg","عنوان و متن اطلاعیه را کامل وارد کن.",true);
+ const {error}=await db.from("crew_announcements").insert({title,body,is_pinned:$("aPinned").checked,created_by:currentUser.id});
+ if(error)msg("announcementMsg",error.message,true);else{$("aTitle").value="";$("aBody").value="";$("aPinned").checked=false;msg("announcementMsg","اطلاعیه منتشر شد.");await loadAnnouncements()}
 });
 </script></body></html>
