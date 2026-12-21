@@ -39,3 +39,6 @@ grant select,insert on public.crew_transactions to authenticated;
 grant select,insert on public.crew_media to authenticated;
 -- پس از اولین ثبت‌نام، ایمیل خودت را جایگزین کن و این دستور را اجرا کن:
 -- update public.crew_profiles set role='leader',status='active' where email='YOUR_EMAIL';
+-- اجازه تست اتصال API برای کاربران ناشناس؛ RLS هیچ ردیفی به anon نمایش نمی‌دهد.
+grant usage on schema public to anon;
+grant select on public.crew_profiles to anon;
