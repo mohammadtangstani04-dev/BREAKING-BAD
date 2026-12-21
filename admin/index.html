@@ -87,6 +87,7 @@ async function establishSession(data){
  $("adminHello").textContent="خوش آمدی، "+(profile.display_name||currentUser.email)+" — دسترسی مدیریت فعال است.";
  show("appView");await loadOverview();
 }
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();handleAdminLogin()});
 async function handleAdminLogin(){
  const btn=$("loginBtn"),password=$("gatePassword").value;
  if(!password){msg("loginMsg","رمز مدیریت را وارد کن.",true);return}
