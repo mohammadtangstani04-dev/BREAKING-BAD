@@ -30,6 +30,12 @@ html{font-size:clamp(14px,1.1vw,16px)}h1,h2,h3,p,button,label,input,textarea,sel
 @keyframes rankRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.rank-podium{gap:6px}.rank-card{padding:15px 6px}.rank-card.rank-1{transform:none}.rank-name{font-size:11px}.rank-points{font-size:10px;padding:5px 7px}.rank-row{grid-template-columns:28px 1fr auto;padding:10px}}
 @media(prefers-reduced-motion:reduce){.rank-card{animation:none}}
+
+/* Full-viewport dragon artwork */
+body{position:relative;isolation:isolate;background:#090b12 url("assets/dragon-background.webp") center center/cover fixed no-repeat!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(7,8,15,.72),rgba(12,8,17,.48) 48%,rgba(8,9,16,.70)),linear-gradient(0deg,rgba(5,6,12,.55),transparent 55%)}
+header{background:rgba(9,9,17,.68)!important;border-bottom-color:#ffffff25!important}
+.panel,.card{background:linear-gradient(145deg,rgba(30,20,29,.88),rgba(13,13,22,.91))!important;backdrop-filter:blur(12px)}
 </style></head>
 <body>
 <header><div class="brand"><b>BB</b><span>BREAKING BAD<small>MTA • CREW PORTAL</small></span></div><div><span id="status" class="pill">در حال اتصال...</span> <button id="logout" class="btn secondary hidden">خروج</button></div></header>
