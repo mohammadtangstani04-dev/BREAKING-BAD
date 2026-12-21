@@ -58,26 +58,22 @@ async function loadOverview(){
 async function loadMembers(){
  const {data,error}=await db.from("crew_profiles").select("*").order("created_at",{ascending:false});
  if(error){empty("pendingMembers",error.message);return}
- const pend=(data||[]).filter(x=>x.status==="pending"),active=(data||[]).filter(x=>x.status==="active");
- $("pendingMembers").innerHTML=pend.length?pend.map(x=>row(x.display_name,x.email,'<span class="actions"><button class="mini" data-status="active" data-id="'+x.id+'">تأیید عضویت</button><button class="mini red" data-status="rejected" data-id="'+x.id+'">رد درخواست</button></span>')).join(""):'<div class="empty">درخواست جدیدی وجود ندارد.</div>';
- $("activeMembers").innerHTML=active.length?active.map(x=>{
-  let actions=x.id===currentUser.id?"":'<button class="mini red" data-status="suspended" data-id="'+x.id+'">تعلیق عضو</button>';
-  if(currentRole==="leader"&&x.id!==currentUser.id&&x.role!=="leader")actions+='<button class="mini" data-role="'+(x.role==="admin"?"member":"admin")+'" data-id="'+x.id+'">'+(x.role==="admin"?"حذف دسترسی مدیر":"ارتقا به مدیر")+'</button>';
-  return row(x.display_name,x.email+" • "+x.role,actions);
- }).join(""):'<div class="empty">عضو فعالی وجود ندارد.</div>';
- const inactive=(data||[]).filter(x=>["rejected","suspended"].includes(x.status));
- $("inactiveMembers").innerHTML=inactive.length?inactive.map(x=>row(x.display_name,x.email+" • "+(x.status==="suspended"?"تعلیق‌شده":"ردشده"),'<button class="mini" data-status="active" data-id="'+x.id+'">فعال‌سازی مجدد</button>')).join(""):'<div class="empty">عضو غیرفعالی وجود ندارد.</div>';
+ const rows=data||[],pending=rows.filter(x=>x.status==="pending"),active=rows.filter(x=>x.status==="active");
+ const options=active.map(x=>'<option value="'+x.id+'">'+esc(x.display_name)+(x.game_character?' — '+esc(x.game_character):'')+'</option>').join("");
+ $("pendingMembers").innerHTML=pending.length?pending.map(x=>row(x.display_name,(x.email||"")+" • کاراکتر: "+(x.game_character||"ثبت نشده")+" • معرف درخواستی: "+(x.requested_sponsor||"ثبت نشده"),'<span class="actions"><select id="link-'+x.id+'" aria-label="انتخاب عضو معرف"><option value="">انتخاب عضو فعال گنگ</option>'+options+'</select><button class="mini" data-approve="'+x.id+'">تأیید و اتصال</button><button class="mini red" data-status="rejected" data-id="'+x.id+'">رد درخواست</button></span>')).join(""):'<div class="empty">درخواست جدیدی وجود ندارد.</div>';
+ $("activeMembers").innerHTML=active.length?active.map(x=>{let actions=x.id===currentUser.id?"":'<button class="mini red" data-status="suspended" data-id="'+x.id+'">تعلیق عضو</button>';if(currentRole==="leader"&&x.id!==currentUser.id&&x.role!=="leader")actions+='<button class="mini" data-role="'+(x.role==="admin"?"member":"admin")+'" data-id="'+x.id+'">'+(x.role==="admin"?"حذف دسترسی مدیر":"ارتقا به مدیر")+'</button>';return row(x.display_name,(x.email||"")+" • "+x.role+(x.linked_member_name?" • متصل به "+x.linked_member_name:""),actions)}).join(""):'<div class="empty">عضو فعالی وجود ندارد.</div>';
+ const inactive=rows.filter(x=>["rejected","suspended"].includes(x.status));
+ $("inactiveMembers").innerHTML=inactive.length?inactive.map(x=>row(x.display_name,(x.email||"")+" • "+(x.status==="suspended"?"تعلیق‌شده":"ردشده"),'<button class="mini" data-status="active" data-id="'+x.id+'">فعال‌سازی مجدد</button>')).join(""):'<div class="empty">عضو غیرفعالی وجود ندارد.</div>';
  filterMembers();
 }
-function filterMembers(){const q=($("memberSearch")?.value||"").trim().toLowerCase();document.querySelectorAll("#pendingMembers .item,#activeMembers .item,#inactiveMembers .item").forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?"":"none"})}
 async function loadReports(){
- const {data,error}=await db.from("weekly_reports").select("id,title,body,points,events_count,status,created_at,crew_profiles(display_name)").order("created_at",{ascending:false}).limit(100);
+ const {data,error}=await db.from("weekly_reports").select("id,title,body,points,events_count,wins_count,resource_summary,status,created_at,crew_profiles(display_name)").order("created_at",{ascending:false}).limit(100);
  if(error){empty("allReports",error.message);return}
  if(!data?.length){empty("allReports","گزارشی وجود ندارد.");return}
  $("allReports").innerHTML=data.map(x=>{
   const status=x.status||"pending";
   const actions=status==="pending"?'<span class="actions"><input type="number" min="0" max="10000" value="'+Number(x.points||0)+'" id="pts-'+x.id+'" aria-label="امتیاز گزارش"><button class="mini" data-review="approved" data-id="'+x.id+'">تأیید</button><button class="mini red" data-review="rejected" data-id="'+x.id+'">رد</button></span>':'<b>'+({approved:"تأیید شده",rejected:"رد شده"}[status]||status)+'</b>';
-  return row(x.title,(x.crew_profiles?.display_name||"عضو")+" • "+new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+Number(x.events_count)+" رویداد • "+Number(x.points)+" امتیاز • "+status,actions)+(x.body?'<p class="muted report-body">'+esc(x.body)+'</p>':"");
+  return row(x.title,(x.crew_profiles?.display_name||"عضو")+" • "+new Date(x.created_at).toLocaleDateString("fa-IR")+" • "+Number(x.events_count)+" رویداد • "+Number(x.wins_count||0)+" وین • "+Number(x.points)+" امتیاز • "+status+(x.resource_summary?" • منابع: "+x.resource_summary:""),actions)+(x.body?'<p class="muted report-body">'+esc(x.body)+'</p>':"");
  }).join("");
 }
 async function loadFinance(){
@@ -147,6 +143,12 @@ $("logout").onclick=async()=>{await db.auth.signOut();currentUser=null;$("gatePa
 document.querySelectorAll(".side button").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.approve){
+  const id=b.dataset.approve,linkedMemberId=document.getElementById("link-"+id)?.value;
+  if(!linkedMemberId){alert("ابتدا یکی از اعضای فعال گنگ را به عنوان معرف انتخاب کن.");return}
+  b.disabled=true;const {error}=await db.rpc("approve_crew_member",{p_user_id:id,p_linked_member_id:linkedMemberId});
+  if(error){alert("خطا: "+error.message);b.disabled=false}else{await loadMembers();await loadOverview()}
+ }
  if(b.dataset.status){
   const status=b.dataset.status,id=b.dataset.id;
   if(status==="suspended"&&!confirm("این عضو تعلیق شود؟"))return;
