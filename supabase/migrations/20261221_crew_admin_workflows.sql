@@ -154,3 +154,37 @@ grant select on table public.crew_transactions to authenticated;
 grant select,insert,delete on table public.crew_media to authenticated;
 grant select,insert,update,delete on table public.crew_announcements to authenticated;
 grant select on table public.crew_audit_logs to authenticated;
+
+
+-- Follow-up hardening applied after initial rollout
+create or replace function public.set_crew_member_status(p_user_id uuid,p_status text)
+returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+declare v_target_role text; v_actor_role text;
+begin
+ select role into v_actor_role from public.crew_profiles where id=auth.uid() and status='active';
+ if coalesce(v_actor_role,'') not in ('leader','admin') then raise exception 'اجازه مدیریت اعضا را ندارید'; end if;
+ if p_status not in ('active','rejected','suspended') or p_user_id=auth.uid() then raise exception 'وضعیت انتخاب‌شده مجاز نیست'; end if;
+ select role into v_target_role from public.crew_profiles where id=p_user_id for update;
+ if v_target_role is null or v_target_role='leader' or (v_actor_role='admin' and v_target_role='admin') then raise exception 'این عضو قابل تغییر توسط حساب شما نیست'; end if;
+ update public.crew_profiles set status=p_status where id=p_user_id;
+ insert into public.crew_audit_logs(actor_id,action,target_type,target_id,details)
+ values(auth.uid(),'member_status_'||p_status,'crew_profiles',p_user_id::text,jsonb_build_object('previous_role',v_target_role));
+ return jsonb_build_object('success',true,'status',p_status);
+end; $$;
+create or replace function public.set_crew_member_role(p_user_id uuid,p_role text)
+returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+declare v_old_role text; v_target_status text;
+begin
+ if not exists(select 1 from public.crew_profiles where id=auth.uid() and status='active' and role='leader') then raise exception 'فقط رهبر گروه می‌تواند نقش مدیران را تغییر دهد'; end if;
+ if p_role not in ('member','admin') or p_user_id=auth.uid() then raise exception 'نقش انتخاب‌شده مجاز نیست'; end if;
+ select role,status into v_old_role,v_target_status from public.crew_profiles where id=p_user_id for update;
+ if v_old_role is null or v_old_role='leader' then raise exception 'عضو پیدا نشد یا نقش رهبر قابل تغییر نیست'; end if;
+ if p_role='admin' and v_target_status<>'active' then raise exception 'ابتدا عضو را فعال کنید، سپس دسترسی مدیریت بدهید'; end if;
+ update public.crew_profiles set role=p_role where id=p_user_id;
+ insert into public.crew_audit_logs(actor_id,action,target_type,target_id,details)
+ values(auth.uid(),'member_role_changed','crew_profiles',p_user_id::text,jsonb_build_object('from',v_old_role,'to',p_role));
+ return jsonb_build_object('success',true,'role',p_role);
+end; $$;
+revoke all on function public.adjust_material(text,bigint,text,text) from public,anon,authenticated;
+revoke all on function public.record_finance_transaction(bigint,text,uuid) from public,anon,authenticated;
+revoke all on function public.review_activity_report(uuid,boolean,integer) from public,anon,authenticated;
