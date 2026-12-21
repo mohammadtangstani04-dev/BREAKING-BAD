@@ -9,6 +9,12 @@
 @media(max-width:850px){.side{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}.side button{flex:0 0 auto;width:auto;min-width:max-content}.layout{grid-template-columns:minmax(0,1fr)}.content{min-width:0}}
 @media(max-width:600px){header{height:auto;min-height:64px;gap:8px;flex-wrap:wrap;padding:10px 12px}.brand{font-size:clamp(11px,3vw,14px)}main{padding:16px 10px 48px}.login{padding:22px 16px}.title{font-size:clamp(22px,6vw,28px)}.hero h1{font-size:clamp(21px,6vw,28px)}.desc{font-size:clamp(12px,3.2vw,14px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat b{font-size:clamp(19px,5vw,25px)}.panel{padding:12px}.item{align-items:stretch;flex-direction:column;min-width:0;overflow-wrap:anywhere}.actions{width:100%}.actions select,.actions input{flex:1;min-width:0;max-width:none}.actions .mini{flex:0 0 auto}.formgrid{grid-template-columns:minmax(0,1fr)}input,select,textarea{min-width:0;font-size:16px}button{max-width:100%}}
 @media(max-width:380px){.stats{grid-template-columns:1fr}.side button{font-size:11px;padding:9px}}
+
+/* Full-viewport dragon artwork */
+body{position:relative;isolation:isolate;background:#090b12 url("../assets/dragon-background.webp") center center/cover fixed no-repeat!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(7,8,15,.72),rgba(12,8,17,.48) 48%,rgba(8,9,16,.70)),linear-gradient(0deg,rgba(5,6,12,.55),transparent 55%)}
+header{background:rgba(9,9,17,.68)!important;border-bottom-color:#ffffff25!important}
+.card,.stat{background:linear-gradient(145deg,rgba(30,20,29,.88),rgba(13,13,22,.91))!important;backdrop-filter:blur(12px)}
 </style></head>
 <body>
 <header><div class="brand"><b>BB</b> BREAKING BAD<small>MTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
