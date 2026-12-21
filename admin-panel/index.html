@@ -21,7 +21,7 @@ label{display:block;margin:14px 0 8px;font-size:12px;color:#d7e6d9}input,select{
 <body>
 <header><div class="brand"><b>BB</b> BREAKING BAD<small>ROXANMTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
 <main>
-<section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA · CONTROL PANEL</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">نسخه مستقل پنل مدیریت. پس از تأیید رمز، داشبورد در همین آدرس باز می‌شود و به سایت اصلی انتقال داده نمی‌شوی.</p><form id="loginForm" onsubmit="return false;"><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" type="button" class="primary" onclick="handleAdminLogin()">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
+<section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA · CONTROL PANEL</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">نسخه مستقل پنل مدیریت. پس از تأیید رمز، داشبورد در همین آدرس باز می‌شود و به سایت اصلی انتقال داده نمی‌شوی.</p><form id="loginForm" novalidate><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" type="submit" class="primary">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
 <section id="deniedView" class="login-wrap hidden"><div class="card login"><div class="mark">!</div><h1 class="title">دسترسی مدیریت فعال نیست</h1><p id="deniedMsg" class="desc"></p><button class="primary" onclick="location.reload()">بازگشت به ورود</button></div></section>
 <section id="appView" class="hidden"><div class="layout"><aside class="card side"><h3>مدیریت BREAKING BAD</h3><button class="active" data-page="overview">نمای کلی</button><button data-page="members">مدیریت اعضا</button><button data-page="reports">گزارش‌های هفتگی</button><button data-page="finance">بودجه داخل بازی</button><button data-page="media">آرشیو رسانه</button></aside><div class="content">
 <div class="card hero"><small>ROXANMTA / ADMIN DASHBOARD</small><h1>داشبورد مدیریت</h1><p id="adminHello">مرکز کنترل اعضا، گزارش‌ها و بودجه گروه</p></div>
@@ -74,9 +74,12 @@ async function loadMedia(){
 }
 async function openPage(name){document.querySelectorAll(".side button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(name+"Page").classList.remove("hidden");if(name==="members")await loadMembers();if(name==="reports")await loadReports();if(name==="finance")await loadFinance();if(name==="media")await loadMedia()}
 async function establishSession(data){
- const {error}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
- if(error)throw error;
- const {data:authData}=await db.auth.getUser();if(!authData.user)throw new Error("نشست مدیر ایجاد نشد.");
+ const {data:sessionData,error}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+ if(error)throw new Error("ساخت نشست ورود ناموفق بود: "+error.message);
+ if(!sessionData?.session)throw new Error("نشست امن از سرور دریافت نشد.");
+ const {data:authData,error:userError}=await db.auth.getUser();
+ if(userError)throw new Error("بررسی حساب مدیر ناموفق بود: "+userError.message);
+ if(!authData.user)throw new Error("حساب مدیر شناسایی نشد.");
  currentUser=authData.user;
  const {data:profile,error:profileError}=await db.from("crew_profiles").select("display_name,role,status").eq("id",currentUser.id).maybeSingle();
  if(profileError)throw profileError;
