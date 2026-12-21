@@ -21,7 +21,7 @@ label{display:block;margin:14px 0 8px;font-size:12px;color:#d7e6d9}input,select{
 <body>
 <header><div class="brand"><b>BB</b> BREAKING BAD<small>ROXANMTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
 <main>
-<section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">این صفحه، پنل اختصاصی مدیران گروه است. پس از تأیید رمز، داشبورد مدیریت در همین صفحه باز می‌شود.</p><form id="loginForm" novalidate><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" type="button" class="primary">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
+<section id="loginView" class="login-wrap"><div class="card login"><div class="mark">BB</div><p class="eyebrow">PRIVATE ADMIN ACCESS · ROXANMTA</p><h1 class="title">ورود به پنل مدیریت</h1><p class="desc">این صفحه، پنل اختصاصی مدیران گروه است. پس از تأیید رمز، داشبورد مدیریت در همین صفحه باز می‌شود.</p><form id="loginForm" novalidate><label for="gatePassword">رمز اختصاصی مدیریت</label><input id="gatePassword" type="password" autocomplete="current-password" maxlength="512" placeholder="رمز مدیریت" required><button id="loginBtn" type="button" class="primary" onclick="handleAdminLogin()">ورود به داشبورد مدیریت</button><div id="loginMsg" class="msg" role="status"></div></form></div></section>
 <section id="deniedView" class="login-wrap hidden"><div class="card login"><div class="mark">!</div><h1 class="title">دسترسی مدیریت فعال نیست</h1><p id="deniedMsg" class="desc"></p><button class="primary" onclick="location.reload()">بازگشت به ورود</button></div></section>
 <section id="appView" class="hidden"><div class="layout"><aside class="card side"><h3>مدیریت BREAKING BAD</h3><button class="active" data-page="overview">نمای کلی</button><button data-page="members">مدیریت اعضا</button><button data-page="reports">گزارش‌های هفتگی</button><button data-page="finance">بودجه داخل بازی</button><button data-page="media">آرشیو رسانه</button></aside><div class="content">
 <div class="card hero"><small>ROXANMTA / ADMIN DASHBOARD</small><h1>داشبورد مدیریت</h1><p id="adminHello">مرکز کنترل اعضا، گزارش‌ها و بودجه گروه</p></div>
@@ -74,34 +74,44 @@ async function loadMedia(){
 }
 async function openPage(name){document.querySelectorAll(".side button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(name+"Page").classList.remove("hidden");if(name==="members")await loadMembers();if(name==="reports")await loadReports();if(name==="finance")await loadFinance();if(name==="media")await loadMedia()}
 async function establishSession(data){
- const {data:sessionData,error}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
- if(error)throw new Error("ساخت نشست ورود ناموفق بود: "+error.message);
- if(!sessionData?.session)throw new Error("نشست امن از سرور دریافت نشد.");
+ msg("loginMsg","توکن ورود دریافت شد؛ در حال ساخت نشست...");
+ const {data:sessionData,error:sessionError}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+ if(sessionError)throw new Error("ساخت نشست ناموفق بود: "+sessionError.message);
+ if(!sessionData||!sessionData.session)throw new Error("نشست کاربری از Supabase دریافت نشد.");
+ msg("loginMsg","نشست ساخته شد؛ در حال بررسی مجوز مدیریت...");
  const {data:authData,error:userError}=await db.auth.getUser();
- if(userError)throw new Error("بررسی حساب مدیر ناموفق بود: "+userError.message);
- if(!authData.user)throw new Error("حساب مدیر شناسایی نشد.");
+ if(userError)throw new Error("بررسی حساب ناموفق بود: "+userError.message);
+ if(!authData||!authData.user)throw new Error("حساب مدیر شناسایی نشد.");
  currentUser=authData.user;
  const {data:profile,error:profileError}=await db.from("crew_profiles").select("display_name,role,status").eq("id",currentUser.id).maybeSingle();
- if(profileError)throw profileError;
- if(!profile||profile.status!=="active"||!["leader","admin"].includes(profile.role))throw new Error("این حساب در جدول crew_profiles نقش مدیر فعال ندارد. نقش حساب مدیر باید leader یا admin و وضعیت آن active باشد.");
+ if(profileError)throw new Error("حساب وارد شد، اما خواندن پروفایل خطا داد: "+profileError.message);
+ if(!profile)throw new Error("برای این حساب پروفایل عضویت پیدا نشد.");
+ if(profile.status!=="active"||!["leader","admin"].includes(profile.role))throw new Error("دسترسی مدیریت فعال نیست. نقش: "+profile.role+"، وضعیت: "+profile.status);
  $("adminHello").textContent="خوش آمدی، "+(profile.display_name||currentUser.email)+" — دسترسی مدیریت فعال است.";
- show("appView");await loadOverview();
+ show("appView");
+ msg("loginMsg","ورود موفق بود؛ داشبورد مدیریت باز شد.");
+ loadOverview().catch(err=>{console.error("loadOverview",err);msg("loginMsg","ورود انجام شد؛ اما بارگذاری آمار مشکل داشت: "+(err.message||err),true)});
 }
-$("loginForm").addEventListener("submit",e=>{e.preventDefault();handleAdminLogin()});
-$("loginBtn").addEventListener("click",e=>{e.preventDefault();handleAdminLogin()});
+let adminLoginBusy=false;
 async function handleAdminLogin(){
+ if(adminLoginBusy)return;
  const btn=$("loginBtn"),password=$("gatePassword").value;
- if(!password){msg("loginMsg","رمز مدیریت را وارد کن.",true);return}
- btn.disabled=true;btn.textContent="در حال بررسی...";msg("loginMsg","در حال اتصال امن به سامانه مدیریت...");
+ if(!password){msg("loginMsg","رمز مدیریت را وارد کن.",true);$("gatePassword").focus();return}
+ adminLoginBusy=true;btn.disabled=true;btn.textContent="در حال ورود...";
+ msg("loginMsg","در حال بررسی رمز مدیریت...");
  try{
- const res=await fetch(DB_URL+"/functions/v1/admin-gate",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({password})});
- let data={};try{data=await res.json()}catch(_){throw new Error("پاسخ سرور قابل خواندن نیست؛ دوباره تلاش کن.")}
- if(!res.ok)throw new Error(data.error||data.message||("خطای ورود: "+res.status));
- if(!data.access_token||!data.refresh_token)throw new Error("سرور ورود موفق را تأیید نکرد؛ تنظیمات تابع admin-gate را بررسی کن.");
+ const response=await fetch(DB_URL+"/functions/v1/admin-gate",{method:"POST",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({password})});
+ let data={};try{data=await response.json()}catch(_){throw new Error("پاسخ سرور قابل خواندن نیست. کد HTTP: "+response.status)}
+ if(!response.ok)throw new Error((data.error||data.message||"ورود ناموفق بود.")+" (HTTP "+response.status+")");
+ if(!data.access_token||!data.refresh_token)throw new Error("سرور توکن ورود نفرستاد؛ تنظیمات admin-gate را بررسی کن.");
  await establishSession(data);
- }catch(err){msg("loginMsg",err.message||"خطا در ورود؛ رمز پاک نشده است.",true)}
- finally{btn.disabled=false;btn.textContent="ورود به داشبورد مدیریت"}
+ }catch(error){console.error("admin login",error);msg("loginMsg",error.message||"خطای ناشناخته در ورود.",true)}
+ finally{adminLoginBusy=false;btn.disabled=false;btn.textContent="ورود به داشبورد مدیریت"}
 }
+$("loginForm").addEventListener("submit",event=>{event.preventDefault();handleAdminLogin()});
+$("loginBtn").addEventListener("click",event=>{event.preventDefault();handleAdminLogin()});
+window.handleAdminLogin=handleAdminLogin;
+window.addEventListener("unhandledrejection",event=>{console.error("admin unhandled rejection",event.reason);if($("loginMsg"))msg("loginMsg","خطای اجرای پنل: "+(event.reason?.message||String(event.reason)),true)});
 $("logout").onclick=async()=>{await db.auth.signOut();currentUser=null;$("gatePassword").value="";show("loginView")};
 document.querySelectorAll(".side button").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
 document.addEventListener("click",async e=>{
