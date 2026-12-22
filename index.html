@@ -66,6 +66,42 @@ header{background:rgba(9,9,17,.68)!important;border-bottom-color:#ffffff25!impor
 @media(max-width:520px){#chatPage .chat-messages{min-height:280px;padding:12px}#chatPage .chat-message{max-width:96%}#chatPage .chat-compose{padding:8px}#chatPage #sendChat{min-height:46px}}
 @media(prefers-reduced-motion:reduce){#chatPage .chat-message{animation:none}#chatPage .chat-bubble{transition:none}}
 
+
+/* BB CHAT — signature lounge edition */
+#chatPage{isolation:isolate}
+#chatPage>.chat-card{padding:clamp(16px,2.6vw,28px)!important;border-radius:28px!important;background:radial-gradient(ellipse at 8% 0%,rgba(255,139,103,.13),transparent 36%),radial-gradient(ellipse at 100% 100%,rgba(115,77,154,.12),transparent 42%),linear-gradient(145deg,#17131f 0%,#0b0d16 58%,#11101a 100%)!important;border:1px solid rgba(255,174,139,.24)!important;box-shadow:0 28px 90px #0009,0 0 0 1px #ffffff08 inset!important}
+#chatPage>.chat-card:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 0.55px,transparent .55px);background-size:17px 17px;mask-image:linear-gradient(120deg,#000,transparent 70%)}
+#chatPage .chat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 3px 20px;margin-bottom:17px;border-bottom:1px solid #ffffff13}
+#chatPage .chat-head:before{content:"CREW COMMUNICATIONS  /  PRIVATE CHANNEL";display:block;position:absolute;top:22px;left:clamp(16px,2.6vw,28px);font-size:8px;letter-spacing:2.2px;font-weight:900;color:#d28d78;opacity:.82}
+#chatPage .chat-head>div{padding-top:18px}
+#chatPage .chat-head h3{font-size:clamp(19px,2.5vw,25px);letter-spacing:-.5px;color:#fff1eb;margin:5px 0 7px}
+#chatPage .chat-head p{font-size:11px;line-height:1.8;color:#a99eaa}
+#chatPage .chat-head .pill{margin-top:18px;padding:8px 13px;border-radius:30px;font-size:10px;letter-spacing:.3px;background:linear-gradient(120deg,#123d2d,#10281f)!important;border:1px solid #69d8a355!important;color:#b6f4ce!important;box-shadow:0 0 22px #3ddc8c15}
+#chatPage .chat-messages{height:min(66vh,680px);min-height:360px;padding:clamp(14px,2vw,24px);border-radius:21px;border:1px solid #ffffff12;background:linear-gradient(180deg,#080a12d9,#0b0c15ed),radial-gradient(ellipse at 50% 0%,#ff9b7214,transparent 60%);box-shadow:inset 0 12px 40px #0004;scrollbar-width:thin;scrollbar-color:#76504b #11121b}
+#chatPage .chat-messages::-webkit-scrollbar{width:7px}
+#chatPage .chat-messages::-webkit-scrollbar-thumb{background:linear-gradient(#b77768,#604451);border-radius:20px}
+#chatPage .chat-message{max-width:min(84%,720px);gap:11px;margin:0 0 15px;animation:bbMessageIn .28s cubic-bezier(.2,.75,.25,1) both}
+#chatPage .chat-message .avatar{width:43px;height:43px;flex:0 0 43px;border-radius:15px;border:1px solid #ffb18a55;box-shadow:0 7px 22px #0007,0 0 16px #ff9b7212}
+#chatPage .chat-bubble{padding:12px 16px 13px;border-radius:18px 18px 18px 6px;background:linear-gradient(145deg,#282332,#171923 80%);border:1px solid #ffffff14;box-shadow:0 9px 28px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
+#chatPage .chat-message.mine .chat-bubble{border-radius:18px 18px 6px 18px;background:linear-gradient(145deg,#422a2d,#251d29 82%);border-color:#e58d7048}
+#chatPage .chat-bubble:hover{transform:translateY(-2px);border-color:#ffb18a75;box-shadow:0 13px 32px #0006,0 0 18px #ff9b720c}
+#chatPage .chat-meta{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+#chatPage .chat-meta strong{font-size:11px;font-weight:800;letter-spacing:.1px;color:#ffd7c8}
+#chatPage .chat-meta small{font-size:9px;color:#978b9b}
+#chatPage .chat-bubble p{font-size:13px;line-height:2;color:#f7eff1;overflow-wrap:anywhere}
+#chatPage .chat-compose{display:flex;gap:10px;margin-top:16px;padding:10px;border-radius:19px;border:1px solid #ffffff17;background:linear-gradient(120deg,#171521,#0e1019);box-shadow:0 12px 34px #0004,inset 0 1px #ffffff0b;align-items:center}
+#chatPage .chat-compose textarea{flex:1;min-width:0;margin:0;min-height:55px;max-height:160px;padding:15px 16px;border-radius:13px;background:#0d0f18;border:1px solid #ffffff12;color:#fff;line-height:1.8;resize:vertical;transition:border-color .2s,box-shadow .2s}
+#chatPage .chat-compose textarea:focus{border-color:#e99b7c;box-shadow:0 0 0 4px #ff9b7218,0 0 24px #ff9b7210}
+#chatPage .chat-compose textarea::placeholder{color:#807987}
+#chatPage #sendChat{min-height:53px;padding:0 21px;border-radius:13px;background:linear-gradient(135deg,#e58c70,#b95b55)!important;color:#fff!important;font-weight:900;letter-spacing:.1px;box-shadow:0 9px 24px #d56c5730;transition:transform .2s,filter .2s,box-shadow .2s}
+#chatPage #sendChat:hover{transform:translateY(-2px);filter:brightness(1.09);box-shadow:0 13px 28px #d56c5745}
+#chatPage .chat-delete{padding:5px 9px;border-radius:8px;background:#52262555;border-color:#ff8d7966;color:#ffc0ae}
+#chatPage .chat-delete:hover{background:#7a302c;border-color:#ffad98}
+#chatPage #chatMsg{padding:0 7px;font-size:11px}
+@keyframes bbMessageIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){#chatPage>.chat-card{padding:15px!important;border-radius:20px!important}#chatPage .chat-head:before{font-size:7px;letter-spacing:1.3px;top:17px}#chatPage .chat-head{padding-bottom:14px}#chatPage .chat-head .pill{margin-top:16px;padding:6px 9px}#chatPage .chat-messages{min-height:300px;height:58vh;padding:12px}#chatPage .chat-message{max-width:98%}#chatPage .chat-compose{align-items:stretch;flex-direction:column;padding:8px}#chatPage #sendChat{width:100%;min-height:46px}}
+@media(prefers-reduced-motion:reduce){#chatPage .chat-message{animation:none}#chatPage .chat-bubble,#chatPage #sendChat{transition:none}}
+
 </style></head>
 <body>
 <header><div class="brand"><b>BB</b><span>BREAKING BAD<small>MTA • CREW PORTAL</small></span></div><div><span id="status" class="pill">در حال اتصال...</span> <button id="logout" class="btn secondary hidden">خروج</button></div></header>
