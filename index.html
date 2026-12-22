@@ -145,6 +145,58 @@ nav button.active{background:linear-gradient(125deg,#54313a,#292333)!important;b
 @media(max-width:520px){nav{margin-inline:-2px;padding:5px}nav button{padding:8px 11px;font-size:10px}#activityPage .card,#matchesPage .card,#announcementsPage>.card{padding:16px!important}#activityPage .item,#matchesPage .item,#announcementsPage .item{padding:13px 14px}#announcementsPage .item b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.page,#activityPage .item,#matchesPage .item,#announcementsPage .item,#activityPage #submitActivity,#matchesPage #submitMatch{animation:none!important;transition:none!important}}
 
+
+/* BB RESPONSIVE + PERFORMANCE PASS */
+html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{width:100%;overflow-x:hidden}
+main,header,footer,.page,.panel,.card,.profile-layout,.columns,.grid{min-width:0}
+img{max-width:100%;height:auto}
+button,a,input,select,textarea{touch-action:manipulation}
+button,.btn{min-height:42px}
+nav{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
+.chat-messages{overscroll-behavior:contain}
+@media(min-width:1200px){main{max-width:1180px}.grid{gap:clamp(24px,3vw,42px)}}
+@media(max-width:760px){
+ header{height:auto;min-height:64px;gap:10px;flex-wrap:wrap;padding:10px 14px}
+ header .brand{min-width:0;max-width:100%}
+ main{width:100%;padding:20px 12px 48px}
+ .grid,.columns,.profile-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .grid{min-height:0}
+ .panel,.card{padding:clamp(14px,3.5vw,20px)}
+ .stats,.profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topline{align-items:flex-start}
+ nav{flex-wrap:nowrap;overflow-x:auto;padding:4px 1px 9px}
+ nav button{flex:0 0 auto;white-space:nowrap}
+ .rank-podium{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .chat-messages{height:56vh;min-height:260px;max-height:560px}
+ #chatPage .chat-message{max-width:100%}
+ body{background-attachment:scroll!important}
+ body:before{position:absolute}
+ .panel,.card{backdrop-filter:none!important}
+}
+@media(max-width:440px){
+ main{padding-inline:10px}
+ .stats,.profile-facts{gap:7px}
+ .stat{padding:11px}
+ .profile-identity{gap:10px}
+ .profile-avatar-frame{width:68px;height:68px}
+ .rank-podium{grid-template-columns:1fr;align-items:stretch}
+ .rank-card,.rank-card.rank-1,.rank-card.rank-2,.rank-card.rank-3{min-height:0;transform:none}
+ .rank-row{grid-template-columns:26px minmax(0,1fr);gap:8px}
+ .rank-row-points{grid-column:2}
+ .chat-messages{min-height:240px;padding:10px}
+ .chat-message{gap:7px}
+ .chat-message .avatar{width:34px;height:34px}
+ .chat-compose{grid-template-columns:minmax(0,1fr)}
+ .chat-compose .btn{width:100%}
+ .profile-editor-foot{align-items:stretch;flex-direction:column}
+ .profile-editor-foot .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><b>BB</b><span>BREAKING BAD<small>MTA • CREW PORTAL</small></span></div><div><span id="status" class="pill">در حال اتصال...</span> <button id="logout" class="btn secondary hidden">خروج</button></div></header>
