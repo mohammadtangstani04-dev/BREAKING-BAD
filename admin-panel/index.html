@@ -15,6 +15,23 @@ body{position:relative;isolation:isolate;background:#090b12 url("../assets/Wallp
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(7,8,15,.72),rgba(12,8,17,.48) 48%,rgba(8,9,16,.70)),linear-gradient(0deg,rgba(5,6,12,.55),transparent 55%)}
 header{background:rgba(9,9,17,.68)!important;border-bottom-color:#ffffff25!important}
 .card,.stat{background:linear-gradient(145deg,rgba(30,20,29,.88),rgba(13,13,22,.91))!important;backdrop-filter:blur(12px)}
+
+/* BREAKING BAD — premium moderation chat */
+#chatPage>.card{position:relative;overflow:hidden;border:1px solid #ff9b7244!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(25,20,31,.94),rgba(10,12,21,.95))!important;box-shadow:0 22px 60px #0008!important}
+#chatPage>.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#ff9b72,#f7c95b,transparent)}
+#chatPage>.card>h2{margin-top:5px;color:#fff1eb}
+#chatPage>.card>.desc{padding:12px 14px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff08;line-height:1.9}
+#adminChatRows{display:grid;gap:11px;margin-top:18px}
+#adminChatRows>.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:15px 16px;border-radius:14px;background:linear-gradient(120deg,#211b27,#13141e);border:1px solid #ffffff14;transition:transform .18s,border-color .18s,background .18s}
+#adminChatRows>.item:hover{transform:translateY(-2px);border-color:#ff9b7266;background:linear-gradient(120deg,#2b2029,#171722)}
+#adminChatRows>.item b{font-size:12px;color:#ffd7c9;margin-bottom:7px}
+#adminChatRows>.item small{display:block;color:#c0b2bf;line-height:1.9;overflow-wrap:anywhere}
+#adminChatRows .actions{display:flex;align-items:center;justify-content:flex-end}
+#adminChatRows button.mini.red{padding:8px 13px;border-radius:9px;border:1px solid #ff765e66;background:#5a211f;color:#ffd2c5;font-weight:700;transition:filter .18s,transform .18s}
+#adminChatRows button.mini.red:hover{filter:brightness(1.2);transform:translateY(-1px)}
+@media(max-width:600px){#adminChatRows>.item{grid-template-columns:1fr;gap:10px}#adminChatRows .actions{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#adminChatRows>.item,#adminChatRows button.mini.red{transition:none}}
+
 </style></head>
 <body>
 <header><div class="brand"><b>BB</b> BREAKING BAD<small>MTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
