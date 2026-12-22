@@ -50,6 +50,69 @@ header{background:rgba(9,9,17,.68)!important;border-bottom-color:#ffffff25!impor
 @media(max-width:600px){#chatPage>.card{padding:16px!important}#adminChatRows>.item{grid-template-columns:1fr;gap:12px;padding:15px}#adminChatRows .actions{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){#adminChatRows>.item,#adminChatRows button.mini.red{transition:none}}
 
+
+/* BB ADMIN — unified premium management surfaces */
+:root{--bb-gold:#f4c78a;--bb-coral:#ff9477;--bb-glass:rgba(17,17,27,.88)}
+.content .page{animation:bbPageIn .28s ease both}
+@keyframes bbPageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.hero{position:relative;overflow:hidden;border-color:#e9a47b44!important;background:radial-gradient(ellipse at 0% 0%,#ff9b7224,transparent 48%),linear-gradient(130deg,rgba(37,24,33,.94),rgba(13,16,26,.94))!important}
+.hero:after{content:"";position:absolute;left:-38px;bottom:-75px;width:190px;height:190px;border:1px solid #ffb98a22;border-radius:50%;box-shadow:0 0 0 18px #ffb98a08,0 0 0 38px #ffb98a05;pointer-events:none}
+.hero small,.eyebrow{color:var(--bb-gold)!important}
+.hero h1{letter-spacing:-.7px;text-shadow:0 4px 24px #0008}
+.stats{gap:12px}
+.stat{position:relative;overflow:hidden;min-height:112px;border-color:#ffffff19!important;background:linear-gradient(145deg,rgba(40,29,40,.92),rgba(15,17,27,.94))!important;transition:transform .2s,border-color .2s,box-shadow .2s}
+.stat:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--bb-coral),var(--bb-gold),transparent)}
+.stat:after{content:"";position:absolute;width:76px;height:76px;left:-22px;bottom:-36px;border:1px solid #ffbd8c20;border-radius:50%;box-shadow:0 0 0 12px #ffbd8c08}
+.stat:hover{transform:translateY(-3px);border-color:#ffb18a55!important;box-shadow:0 18px 38px #0006}
+.stat small{font-weight:700;letter-spacing:.1px}
+.stat b{font-size:clamp(23px,3vw,31px);background:linear-gradient(120deg,#ffe0b5,#ff9477);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{position:relative;overflow:hidden;border-color:#ffffff19!important;background:linear-gradient(145deg,rgba(28,23,34,.91),rgba(13,16,25,.94))!important;border-radius:19px!important;box-shadow:0 16px 44px #0005!important}
+.panel:before{content:"";position:absolute;top:0;right:18px;left:18px;height:1px;background:linear-gradient(90deg,transparent,#ffbd8c66,transparent)}
+.panel h2{display:flex;align-items:center;gap:10px;font-size:15px;color:#fff0e8;margin:2px 0 17px}
+.panel h2:before{content:"";width:4px;height:19px;border-radius:5px;background:linear-gradient(#ffd29c,#ff806d);box-shadow:0 0 14px #ff9b7255}
+.panel .desc{line-height:2}
+.rows{gap:10px}
+.item{position:relative;min-width:0;padding:14px 15px;border:1px solid #ffffff14!important;border-radius:13px!important;background:linear-gradient(115deg,rgba(34,29,40,.94),rgba(16,19,29,.94))!important;transition:transform .18s,border-color .18s,background .18s}
+.item:hover{transform:translateY(-2px);border-color:#ffb18a55!important;background:linear-gradient(115deg,#302633,#171b29)!important}
+.item>div:first-child{min-width:0;flex:1}
+.item b{font-size:12px;color:#ffe0d2;line-height:1.9}
+.item small{font-size:11px;line-height:2;color:#c2b5c1;overflow-wrap:anywhere}
+.actions{gap:7px}
+.actions .mini{min-height:34px;padding:7px 11px;border-radius:9px;background:linear-gradient(135deg,#49303a,#292334);border-color:#c17a6255;color:#ffe2d2;font-weight:800;transition:transform .16s,filter .16s}
+.actions .mini:hover{transform:translateY(-1px);filter:brightness(1.2)}
+.actions .mini.red{background:linear-gradient(135deg,#622b2d,#351d29);border-color:#ff927466;color:#ffd9d1}
+.actions input,.actions select{min-height:34px;border-color:#ffffff20;background:#11131e;color:#fff0e8;border-radius:9px}
+input,select,textarea{border-color:#ffffff20;background:rgba(10,12,20,.86);border-radius:11px;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#ffb18a!important;box-shadow:0 0 0 3px #ff9b721c}
+label{font-weight:700;color:#e9d4d0}
+.formgrid{gap:13px}
+.primary{background:linear-gradient(115deg,#f5c68a,#ff8a6e)!important;color:#27161a!important;box-shadow:0 8px 22px #ff947722;transition:transform .18s,filter .18s,box-shadow .18s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 28px #ff947733}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:4px 11px;border-color:#ffb18a55;background:#ff9b7214;color:#ffd5bd;font-weight:800}
+.msg{padding:2px 0;font-weight:700}
+.empty{padding:18px 14px;border:1px dashed #ffffff24;border-radius:12px;background:#ffffff05;text-align:center;line-height:2}
+.side{border-color:#ffffff1c!important;background:linear-gradient(160deg,rgba(30,23,34,.94),rgba(12,15,24,.95))!important}
+.side button{transition:background .18s,border-color .18s,color .18s,transform .18s}
+.side button:hover{transform:translateX(-2px)}
+.side button.active{background:linear-gradient(110deg,#50303a,#292333)!important;border-color:#ffb18a66!important;color:#ffe2d4!important;box-shadow:inset -3px 0 #ffae85,0 7px 20px #0003}
+#membersPage .panel:first-child{background:radial-gradient(ellipse at 100% 0%,#ffbd8c10,transparent 45%),linear-gradient(145deg,rgba(28,23,34,.94),rgba(13,16,25,.95))!important}
+#reportsPage .item,#matchesPage .item,#announcementsPage .item,#warningsPage .item{align-items:center}
+#reportsPage .item small,#matchesPage .item small,#announcementsPage .item small{max-width:100%;line-height:2.1}
+#announcementsPage #aPinned{accent-color:#ff9b72}
+#announcementsPage label:has(#aPinned){display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #ffffff16;border-radius:10px;background:#ffffff06}
+#announcementsPage label:has(#aPinned) input{margin:0}
+#settingsPage textarea{min-height:100px}
+#auditPage .item small{font-family:Vazirmatn,sans-serif;font-size:10px}
+@media(max-width:600px){
+ .stats{gap:8px}.stat{min-height:96px}
+ .panel{border-radius:15px!important}
+ .item{padding:12px}
+ .actions{display:flex;flex-wrap:wrap}
+ .actions .mini{flex:1 1 auto}
+ .hero:after{opacity:.5}
+}
+@media(prefers-reduced-motion:reduce){.content .page,.stat,.item,.side button,.primary,.actions .mini{animation:none!important;transition:none!important}}
+
 </style></head>
 <body>
 <header><div class="brand"><b>BB</b> BREAKING BAD<small>MTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
