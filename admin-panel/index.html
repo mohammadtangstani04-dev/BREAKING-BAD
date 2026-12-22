@@ -113,6 +113,59 @@ label{font-weight:700;color:#e9d4d0}
 }
 @media(prefers-reduced-motion:reduce){.content .page,.stat,.item,.side button,.primary,.actions .mini{animation:none!important;transition:none!important}}
 
+
+/* BB ADMIN — responsive and lightweight layout */
+html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{width:100%;overflow-x:hidden}
+main,.layout,.content,.page,.panel,.card,.item{min-width:0}
+img{max-width:100%;height:auto}
+button,a,input,select,textarea{touch-action:manipulation}
+button,.primary,.mini,.out{min-height:40px}
+.side{overscroll-behavior-x:contain;scrollbar-width:thin}
+.item>div:first-child{min-width:0;overflow-wrap:anywhere}
+.actions{min-width:0;max-width:100%}
+@media(min-width:1200px){main{max-width:1240px}.layout{grid-template-columns:220px minmax(0,1fr);gap:20px}}
+@media(max-width:850px){
+ main{width:100%;padding:20px 12px 50px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .side{position:sticky;top:0;z-index:4;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:8px;gap:6px;backdrop-filter:none}
+ .side h3{display:none}
+ .side button{flex:0 0 auto;width:auto;white-space:nowrap;margin:0;padding:10px 12px}
+ .content{min-width:0;width:100%}
+ .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body{background-attachment:scroll!important}
+ body:before{position:absolute}
+ .card,.stat,.side{backdrop-filter:none!important}
+}
+@media(max-width:600px){
+ header{height:auto;min-height:62px;gap:8px;flex-wrap:wrap;padding:10px 12px}
+ header .brand{min-width:0}
+ main{padding:14px 10px 42px}
+ .login{width:100%;padding:20px 15px}
+ .hero{padding:16px}
+ .panel{padding:13px}
+ .stats{gap:8px}
+ .stat{min-height:88px;padding:11px}
+ .item{align-items:stretch;flex-direction:column;gap:10px;padding:12px}
+ .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+ .actions select,.actions input{width:100%;min-width:0;max-width:none;font-size:14px}
+ .actions .mini{width:100%;min-width:0}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ input,select,textarea{min-width:0;font-size:16px}
+ #adminChatRows>.item{grid-template-columns:minmax(0,1fr)}
+ #adminChatRows .actions{justify-content:stretch}
+}
+@media(max-width:360px){
+ .stats{grid-template-columns:minmax(0,1fr)}
+ .actions{grid-template-columns:minmax(0,1fr)}
+ .side button{font-size:11px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><b>BB</b> BREAKING BAD<small>MTA • ADMIN CONTROL</small></div><button id="logout" class="out hidden">خروج از مدیریت</button></header>
