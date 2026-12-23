@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BREAKING BAD | MTA Crew</title>
+<title>BREAKING BAD | ROXAN MTA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -231,12 +231,30 @@ nav{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
 @media(max-width:600px){.rank-row{grid-template-columns:26px minmax(0,1fr);gap:8px}.rank-row .rank-profile-btn{grid-column:2;justify-self:start}.rank-row-points{grid-column:2}.member-profile-modal{padding:10px}.member-profile-sheet{border-radius:20px}.member-modal-stats{padding-inline:14px;gap:6px}.member-modal-identity{padding-inline:17px;gap:11px}.member-modal-avatar{width:76px;height:76px;flex-basis:76px;border-radius:20px}.member-modal-bio{margin-inline:14px}}
 @media(prefers-reduced-motion:reduce){.member-profile-sheet,.rank-profile-btn{animation:none!important;transition:none!important}}
 
+
+/* ROXAN MTA — branded sign-in introduction */
+.brand .roxan-mark{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ff9b72a6;border-radius:13px;background:linear-gradient(145deg,#2c1a20,#11121b);color:#ffad75;font-size:27px;font-weight:900;font-family:Arial,sans-serif;text-shadow:0 0 15px #ff8a36;box-shadow:0 0 25px #ff8a3622}
+.roxan-intro{display:flex;align-items:center;gap:15px;margin:0 0 27px;padding:17px 19px;border:1px solid #ff9b724d;border-radius:17px;background:linear-gradient(115deg,#251820d9,#11121bdc);box-shadow:0 12px 35px #0005;animation:roxanReveal .9s ease both}
+.roxan-emblem{width:67px;height:67px;flex:0 0 67px;display:grid;place-items:center;border-radius:17px;background:radial-gradient(circle,#ff9b7230,transparent 70%);filter:drop-shadow(0 0 13px #ff8a3670);animation:roxanGlow 2.8s ease-in-out infinite}
+.roxan-emblem svg{width:58px;height:58px;overflow:visible}
+.roxan-emblem .crown{fill:#ffad62;stroke:#ffd09a;stroke-width:2}
+.roxan-emblem .letter{fill:#b8b8c2;stroke:#f2d5c1;stroke-width:1.5}
+.roxan-emblem .cut{fill:none;stroke:#24202a;stroke-width:5}
+.roxan-copy{display:grid;gap:4px;min-width:0}
+.roxan-copy span{font:800 10px Arial,sans-serif;letter-spacing:2.2px;color:#ffad75}
+.roxan-copy strong{font-size:clamp(14px,2vw,18px);color:#fff1e9}
+.roxan-copy small{font:700 8px Arial,sans-serif;letter-spacing:1.5px;color:#aa9aa5}
+@keyframes roxanReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes roxanGlow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 8px #ff8a3650)}50%{transform:scale(1.055);filter:drop-shadow(0 0 17px #ff8a36a0)}}
+@media(max-width:520px){.roxan-intro{padding:13px;gap:11px}.roxan-emblem{width:55px;height:55px;flex-basis:55px}.roxan-emblem svg{width:49px;height:49px}.roxan-copy span{font-size:8px;letter-spacing:1.5px}.roxan-copy small{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.roxan-intro,.roxan-emblem{animation:none}}
+
 </style></head>
 <body>
-<header><div class="brand"><b>BB</b><span>BREAKING BAD<small>MTA • CREW PORTAL</small></span></div><div><span id="status" class="pill">در حال اتصال...</span> <button id="logout" class="btn secondary hidden">خروج</button></div></header>
+<header><div class="brand"><b class="roxan-mark" aria-label="ROXAN MTA">R</b><span>ROXAN MTA<small>BREAKING BAD • CREW PORTAL</small></span></div><div><span id="status" class="pill">در حال اتصال...</span> <button id="logout" class="btn secondary hidden">خروج</button></div></header>
 <main>
 <section id="authView" class="grid">
- <div class="hero"><small>PRIVATE CREW MANAGEMENT</small><h1>مرکز فعالیت<br><span>BREAKING BAD</span></h1><p>پرتال اختصاصی اعضای گنگ در سرور MTA. فعالیت‌ها و نتایج رویدادهای داخل بازی را ثبت کن، مدرک تصویری بفرست و وضعیت گزارش‌هایت را پیگیری کن.</p><div class="chips"><span>گزارش فعالیت</span><span>نتایج مسابقات</span><span>رتبه‌بندی اعضا</span><span>اطلاعیه‌ها</span></div></div>
+ <div class="hero"><div class="roxan-intro"><div class="roxan-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M17 25 31 35 50 12 69 35 83 25 77 48H23Z" class="crown"/><path d="M31 49H67L58 61 73 84H57L45 65H42V84H28V49Z" class="letter"/><path d="M42 60H58" class="cut"/></svg></div><div class="roxan-copy"><span>ROXAN MTA PRESENTS</span><strong>روکسان ام‌تی‌ای تقدیم می‌کند</strong><small>AN EXCLUSIVE CREW EXPERIENCE</small></div></div><small>PRIVATE CREW MANAGEMENT</small><h1>مرکز فعالیت<br><span>BREAKING BAD</span></h1><p>پرتال اختصاصی اعضای گنگ در سرور MTA. فعالیت‌ها و نتایج رویدادهای داخل بازی را ثبت کن، مدرک تصویری بفرست و وضعیت گزارش‌هایت را پیگیری کن.</p><div class="chips"><span>گزارش فعالیت</span><span>نتایج مسابقات</span><span>رتبه‌بندی اعضا</span><span>اطلاعیه‌ها</span></div></div>
  <div class="panel"><div class="tabs"><button class="active" data-tab="login">ورود</button><button data-tab="signup">ثبت‌نام</button></div>
   <div id="loginForm"><h2>ورود به حساب</h2><label>ایمیل<input id="email" type="email" autocomplete="email"></label><label>رمز عبور<input id="password" type="password" autocomplete="current-password"></label><button id="loginBtn" class="btn">ورود به پنل</button></div>
   <div id="signupForm" class="hidden"><h2>درخواست عضویت</h2><p class="muted">پس از ثبت‌نام، مدیریت باید درخواست عضویتت را تأیید کند.</p><label>نام نمایشی<input id="displayName" maxlength="60"></label><label>نام کاراکتر MTA<input id="mtaName" maxlength="48"></label><label>ایمیل<input id="newEmail" type="email" autocomplete="email"></label><label>رمز عبور<input id="newPassword" type="password" minlength="8" autocomplete="new-password"></label><button id="signupBtn" class="btn">ارسال درخواست عضویت</button></div>
@@ -256,7 +274,7 @@ nav{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
  <div id="chatPage" class="page hidden"><div class="card chat-card"><div class="chat-head"><div><h3>چت اعضای BREAKING BAD</h3><p class="muted">گفت‌وگوی داخلی اعضای تأییدشده</p></div><span class="pill">● آنلاین</span></div><div id="chatMessages" class="chat-messages" aria-live="polite"><div class="empty">در حال بارگذاری پیام‌ها...</div></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="2" maxlength="1200" placeholder="پیامت را بنویس..." required></textarea><button id="sendChat" class="btn" type="submit">ارسال پیام</button></form><p id="chatMsg" class="msg"></p></div></div>
 </section>
 <div id="memberProfileModal" class="member-profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="memberModalName"><div class="member-profile-backdrop" data-close-member-profile></div><section class="member-profile-sheet"><button type="button" class="member-modal-close" data-close-member-profile aria-label="بستن">×</button><div class="member-modal-cover"><span>BREAKING BAD • HALL OF FAME</span><i>✦</i></div><div class="member-modal-identity"><div class="member-modal-avatar"><img id="memberModalAvatar" alt="تصویر پروفایل عضو" class="hidden"><span id="memberModalFallback">BB</span></div><div><small>CREW MEMBER PROFILE</small><h2 id="memberModalName">نام عضو</h2><p id="memberModalMta">نام کاراکتر MTA</p></div></div><div class="member-modal-stats"><div><small>امتیاز</small><b id="memberModalPoints">۰</b></div><div><small>جایگاه</small><b id="memberModalRank">—</b></div><div><small>نقش</small><b id="memberModalRole">عضو</b></div></div><div class="member-modal-bio"><span>درباره عضو</span><p id="memberModalBio">هنوز توضیحی ثبت نشده است.</p></div><p id="memberModalMessage" class="member-modal-message" aria-live="polite"></p></section></div>
-</main><footer>BREAKING BAD • MTA ROLEPLAY • PRIVATE CREW PORTAL</footer>
+</main><footer>ROXAN MTA • روکسان ام‌تی‌ای • BREAKING BAD • PRIVATE CREW PORTAL</footer>
 <script>
 const SUPABASE_URL="https://vilgjcohccofuuvcttan.supabase.co";
 const SUPABASE_KEY="sb_publishable_gSE740zn5fp10in1TcdMzw_IOoazF-3";
